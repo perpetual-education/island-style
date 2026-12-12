@@ -4,6 +4,8 @@ Syntax colors where every language is its own island. From [Perpetual Education]
 
 **Beta - v0.1.0-beta.1.** Made for fun and for learning, not a battle-tested system yet: a few edges are still being worked out (below). Tell us where it looks off.
 
+![A PHP template in Sublime Text with PE Island Style: the HTML in sky, the PHP in purple, the style and script tags quiet, the CSS in blue with its custom property in pink, the JavaScript in yellow](images/sublime-php-template.png)
+
 A web page is several languages at once: HTML, with PHP dropped into it, CSS in a `<style>`, JavaScript in a `<script>`. Island Style gives each language its own colors, so you can see where one stops and the next starts. In a PHP template the HTML reads in one family and the PHP in another; the tags that open another language (the doctype, `<style>`, `<script>`) stay quiet, because they're the doors, not the point.
 
 They're the same colors as the code on perpetual.education, so what you see in a lesson is what you see in your editor.
