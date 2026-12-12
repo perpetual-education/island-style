@@ -70,6 +70,8 @@
 	// Sublime ranks a rule by how deep its match goes, so the islands rules name both the PHP file
 	// (embedding.php) and its HTML (text.html) to win over the plain HTML ones; and the HTML rules
 	// leave out embedded code (- source), so a string in PHP, CSS or JavaScript keeps that language's color.
+	// JavaScript rules name JSX and TypeScript too: a Vue file's <script> is read as JSX (source.jsx),
+	// and lang='ts' as TypeScript, so source.js alone would leave them plain.
 	"rules": [
 		{ "name": "Comments", "scope": "comment, punctuation.definition.comment", "foreground": "var(comment)", "font_style": "italic" },
 
@@ -108,12 +110,12 @@
 		{ "name": "CSS at-rules", "scope": "source.css keyword, source.css punctuation", "foreground": "var(css-keyword)" },
 		{ "name": "CSS custom properties", "scope": "source.css variable.other.custom-property, source.css entity.other.custom-property", "foreground": "var(css-custom-property)" },
 
-		{ "name": "JavaScript keywords", "scope": "source.js keyword, source.js storage", "foreground": "var(js-keyword)" },
-		{ "name": "JavaScript functions", "scope": "source.js entity.name.function, source.js variable.function, source.js support.function", "foreground": "var(js-function)" },
-		{ "name": "JavaScript properties", "scope": "source.js meta.property, source.js variable.other.object.property", "foreground": "var(js-function)" },
-		{ "name": "JavaScript strings", "scope": "source.js string", "foreground": "var(js-string)" },
-		{ "name": "JavaScript numbers", "scope": "source.js constant.numeric, source.js constant.language", "foreground": "var(js-number)" },
-		{ "name": "JavaScript punctuation", "scope": "source.js punctuation", "foreground": "var(js-number)" },
+		{ "name": "JavaScript keywords", "scope": "source.js keyword, source.jsx keyword, source.ts keyword, source.tsx keyword, source.js storage, source.jsx storage, source.ts storage, source.tsx storage", "foreground": "var(js-keyword)" },
+		{ "name": "JavaScript functions", "scope": "source.js entity.name.function, source.jsx entity.name.function, source.ts entity.name.function, source.tsx entity.name.function, source.js variable.function, source.jsx variable.function, source.ts variable.function, source.tsx variable.function, source.js support.function, source.jsx support.function, source.ts support.function, source.tsx support.function", "foreground": "var(js-function)" },
+		{ "name": "JavaScript properties", "scope": "source.js meta.property, source.jsx meta.property, source.ts meta.property, source.tsx meta.property, source.js variable.other.object.property, source.jsx variable.other.object.property, source.ts variable.other.object.property, source.tsx variable.other.object.property", "foreground": "var(js-function)" },
+		{ "name": "JavaScript strings", "scope": "source.js string, source.jsx string, source.ts string, source.tsx string", "foreground": "var(js-string)" },
+		{ "name": "JavaScript numbers", "scope": "source.js constant.numeric, source.jsx constant.numeric, source.ts constant.numeric, source.tsx constant.numeric, source.js constant.language, source.jsx constant.language, source.ts constant.language, source.tsx constant.language", "foreground": "var(js-number)" },
+		{ "name": "JavaScript punctuation", "scope": "source.js punctuation, source.jsx punctuation, source.ts punctuation, source.tsx punctuation", "foreground": "var(js-number)" },
 
 		{ "name": "JSON keys", "scope": "source.json meta.mapping.key string", "foreground": "var(json-key)" },
 		{ "name": "JSON strings", "scope": "source.json string - meta.mapping.key", "foreground": "var(json-string)" },
