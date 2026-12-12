@@ -1,0 +1,40 @@
+<!doctype html>
+
+<html lang='en'>
+	<head>
+		<title>Monster Gallery</title>
+
+		<style>
+			.monster-card {
+				--card-space: 1.5rem;
+
+				padding: var(--card-space);
+				border: 1px solid currentColor;
+
+				&:hover {
+					border-color: hsl(270 60% 50%);
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<!-- One card, copied for each monster -->
+		<template id='monster-card'>
+			<article class='monster-card'>
+				<h2></h2>
+			</article>
+		</template>
+
+		<ul class='monster-list'></ul>
+
+		<script type='module'>
+			const monsters = ['Grumble', 'Nibbles'];
+			const list = document.querySelector('.monster-list');
+
+			monsters.forEach(function (name) {
+				list.insertAdjacentHTML('beforeend', `<li>${name}</li>`);
+			});
+		</script>
+	</body>
+</html>

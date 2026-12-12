@@ -1,0 +1,17 @@
+/* One class on the card; the rest is what's inside it */
+.monster-card {
+	--card-space: 1.5rem;
+
+	display: grid;
+	gap: var(--card-space);
+	padding: var(--card-space);
+
+	img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+	}
+
+	@media (width >= 600px) {
+		grid-template-columns: 1fr 2fr;
+	}
+}
