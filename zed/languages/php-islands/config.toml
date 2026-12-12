@@ -1,0 +1,11 @@
+name = "PHP Islands"
+grammar = "php"
+path_suffixes = ["php", "phtml"]
+line_comments = ["// "]
+block_comment = ["/* ", " */"]
+word_characters = ["$"]
+brackets = [
+	{ start = "{", end = "}", close = true, newline = true },
+	{ start = "[", end = "]", close = true, newline = true },
+	{ start = "(", end = ")", close = true, newline = true },
+]

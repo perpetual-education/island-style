@@ -1,0 +1,9 @@
+name = "Vue Islands"
+grammar = "vue"
+path_suffixes = ["vue"]
+block_comment = ["<!-- ", " -->"]
+brackets = [
+	{ start = "{", end = "}", close = true, newline = true },
+	{ start = "[", end = "]", close = true, newline = true },
+	{ start = "(", end = ")", close = true, newline = true },
+]

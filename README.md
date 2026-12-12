@@ -18,11 +18,30 @@ They're the same colors as the code on perpetual.education, so what you see in a
 
 Vue files need a Vue syntax package (Package Control: "Vue Syntax Highlight").
 
-## Why only Sublime
+## Sublime first
 
 We'd rather students keep it dead simple, with Sublime, for as long as they can. It opens fast, it stays out of the way, and there's nothing to set up before you're writing code. A color scheme is one small file you can read.
 
-Zed is a maybe, if students ask for it. In Zed a theme colors code by what each piece is (a tag, a string, a keyword) and never by which language it's in, so a theme there can't tell the HTML in a PHP file from the HTML in an HTML file. That's the whole point of islands. Getting them would mean shipping our own copies of Zed's PHP, HTML and Vue language support and keeping them up to date, which is a lot more than one color file. If Zed lets themes color by language one day, it gets much easier.
+## Zed (beta)
+
+There's a Zed version too, but it's more than a theme. In Zed a theme colors code by what each piece is (a tag, a string, a keyword), never by which language it's in, so a theme alone can't tell the HTML in a PHP file from the HTML in an HTML file. So [`zed/`](zed) is an extension with its own PHP, HTML, CSS, JavaScript and Vue languages. They use the grammars Zed already has, and every color name starts with its language (`php.keyword`, `around_php.tag`). PHP hands its HTML to a language of its own, so that HTML can be sky. `zed/build.py` writes it all.
+
+1. Download this repo.
+2. In Zed: `cmd-shift-p` → **zed: install dev extension** → pick the `zed` folder.
+3. Pick the theme: `cmd-k cmd-t` → PE Island Style.
+4. Tell Zed to use these languages for your files, in its settings (`cmd-,`):
+
+```json
+"file_types": {
+	"PHP Islands": ["php"],
+	"HTML Islands": ["html", "htm"],
+	"CSS Islands": ["css"],
+	"JavaScript Islands": ["js", "mjs"],
+	"Vue Islands": ["vue"]
+}
+```
+
+What it costs: Zed connects its helpers (PHP and Vue language servers, formatting) to its own languages by name, so in these files some of them may not attach.
 
 ## Known edges
 

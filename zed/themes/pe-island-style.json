@@ -1,0 +1,173 @@
+{
+	"$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+	"name": "PE Island Style",
+	"author": "Perpetual Education",
+	"themes": [
+		{
+			"name": "PE Island Style",
+			"appearance": "dark",
+			"style": {
+				"editor.background": "#0e0a12",
+				"editor.gutter.background": "#0e0a12",
+				"editor.foreground": "#ffffffb3",
+				"editor.line_number": "#ffffff40",
+				"editor.active_line_number": "#ffffff",
+				"editor.active_line.background": "#ffffff0d",
+				"editor.indent_guide": "#ffffff14",
+				"editor.indent_guide_active": "#ffffff33",
+				"syntax": {
+					"comment": {
+						"color": "#ffffff66"
+					},
+					"wall": {
+						"color": "#ffffffb3"
+					},
+					"plain": {
+						"color": "#ffffffb3"
+					},
+					"vue": {
+						"color": "#05df72"
+					},
+					"vue.island": {
+						"color": "#7bf1a8"
+					},
+					"html": {
+						"color": "#ffffffb3"
+					},
+					"html.punctuation": {
+						"color": "#ff6900"
+					},
+					"html.tag": {
+						"color": "#ff8904"
+					},
+					"html.attribute": {
+						"color": "#ffb86a"
+					},
+					"html.string": {
+						"color": "#ffd6a8"
+					},
+					"around_php": {
+						"color": "#ffffffb3"
+					},
+					"around_php.punctuation": {
+						"color": "#00a6f4"
+					},
+					"around_php.tag": {
+						"color": "#00bcff"
+					},
+					"around_php.attribute": {
+						"color": "#74d4ff"
+					},
+					"around_php.string": {
+						"color": "#b8e6fe"
+					},
+					"around_vue": {
+						"color": "#ffffffb3"
+					},
+					"around_vue.punctuation": {
+						"color": "#00bba7"
+					},
+					"around_vue.tag": {
+						"color": "#00d5be"
+					},
+					"around_vue.attribute": {
+						"color": "#46edd5"
+					},
+					"around_vue.string": {
+						"color": "#96f7e4"
+					},
+					"php": {
+						"color": "#e9d4ff"
+					},
+					"php.comment": {
+						"color": "#ffffff66"
+					},
+					"php.tag": {
+						"color": "#ad46ff"
+					},
+					"php.keyword": {
+						"color": "#c27aff"
+					},
+					"php.function": {
+						"color": "#dab2ff"
+					},
+					"php.variable": {
+						"color": "#e9d4ff"
+					},
+					"php.string": {
+						"color": "#f3e8ff"
+					},
+					"php.number": {
+						"color": "#dab2ff"
+					},
+					"php.operator": {
+						"color": "#dab2ff"
+					},
+					"php.punctuation": {
+						"color": "#ad46ff"
+					},
+					"css": {
+						"color": "#ffffffb3"
+					},
+					"css.comment": {
+						"color": "#ffffff66"
+					},
+					"css.property": {
+						"color": "#50a2ff"
+					},
+					"css.selector": {
+						"color": "#8ec5ff"
+					},
+					"css.value": {
+						"color": "#8ec5ff"
+					},
+					"css.string": {
+						"color": "#bedbff"
+					},
+					"css.keyword": {
+						"color": "#2b7fff"
+					},
+					"css.function": {
+						"color": "#2b7fff"
+					},
+					"css.punctuation": {
+						"color": "#2b7fff"
+					},
+					"css.variable": {
+						"color": "#fda5d5"
+					},
+					"js": {
+						"color": "#ffffffb3"
+					},
+					"js.comment": {
+						"color": "#ffffff66"
+					},
+					"js.variable": {
+						"color": "#ffffffb3"
+					},
+					"js.keyword": {
+						"color": "#fdc700"
+					},
+					"js.function": {
+						"color": "#ffdf20"
+					},
+					"js.property": {
+						"color": "#ffdf20"
+					},
+					"js.string": {
+						"color": "#fff085"
+					},
+					"js.number": {
+						"color": "#f0b100"
+					},
+					"js.punctuation": {
+						"color": "#f0b100"
+					},
+					"js.operator": {
+						"color": "#fdc700"
+					}
+				}
+			}
+		}
+	]
+}

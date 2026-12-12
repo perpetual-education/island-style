@@ -1,0 +1,9 @@
+name = "CSS Islands"
+grammar = "css"
+path_suffixes = ["css"]
+block_comment = ["/* ", " */"]
+brackets = [
+	{ start = "{", end = "}", close = true, newline = true },
+	{ start = "[", end = "]", close = true, newline = true },
+	{ start = "(", end = ")", close = true, newline = true },
+]

@@ -1,0 +1,9 @@
+name = "HTML Islands"
+grammar = "html"
+path_suffixes = ["html", "htm"]
+block_comment = ["<!-- ", " -->"]
+brackets = [
+	{ start = "{", end = "}", close = true, newline = true },
+	{ start = "[", end = "]", close = true, newline = true },
+	{ start = "(", end = ")", close = true, newline = true },
+]

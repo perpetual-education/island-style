@@ -1,0 +1,7 @@
+id = "pe-island-style"
+name = "PE Island Style"
+version = "0.1.0"
+schema_version = 1
+authors = ["Perpetual Education"]
+description = "Syntax colors where every language is its own island."
+repository = "https://github.com/perpetual-education/island-style"

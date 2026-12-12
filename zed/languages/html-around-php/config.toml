@@ -1,0 +1,9 @@
+name = "HTML around PHP"
+grammar = "html"
+path_suffixes = []
+block_comment = ["<!-- ", " -->"]
+brackets = [
+	{ start = "{", end = "}", close = true, newline = true },
+	{ start = "[", end = "]", close = true, newline = true },
+	{ start = "(", end = ")", close = true, newline = true },
+]
