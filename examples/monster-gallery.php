@@ -43,7 +43,9 @@
 
 		<script>
 			// One listener on the list, not one on every card
-			document.querySelector('.monster-list').addEventListener('click', function (event) {
+			const list = document.querySelector('.monster-list');
+
+			list.addEventListener('click', function (event) {
 				const card = event.target.closest('.monster-card');
 
 				if (card) {

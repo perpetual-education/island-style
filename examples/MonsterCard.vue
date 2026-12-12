@@ -14,13 +14,17 @@
 
 <template>
 	<article class='monster-card' :class='mood'>
-		<h2>{{ monster.name }}</h2>
+		<h2>{{monster.name}}</h2>
 
 		<ul v-if='monster.friends.length'>
-			<li v-for='friend in monster.friends' :key='friend'>{{ friend }}</li>
+			<li v-for='friend in monster.friends' :key='friend'>
+				{{friend}}
+			</li>
 		</ul>
 
-		<button type='button' @click='emit("pet")'>Pet {{ monster.name }}</button>
+		<button type='button' @click='emit("pet")'>
+			Pet {{monster.name}}
+		</button>
 	</article>
 </template>
 
