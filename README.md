@@ -18,9 +18,11 @@ They're the same colors as the code on perpetual.education, so what you see in a
 
 Vue files need a Vue syntax package (Package Control: "Vue Syntax Highlight").
 
-## Other editors
+## Why only Sublime
 
-Zed and VS Code are on the way, from the same colors.
+We'd rather students keep it dead simple, with Sublime, for as long as they can. It opens fast, it stays out of the way, and there's nothing to set up before you're writing code. A color scheme is one small file you can read.
+
+Zed is a maybe, if students ask for it. In Zed a theme colors code by what each piece is (a tag, a string, a keyword) and never by which language it's in, so a theme there can't tell the HTML in a PHP file from the HTML in an HTML file. That's the whole point of islands. Getting them would mean shipping our own copies of Zed's PHP, HTML and Vue language support and keeping them up to date, which is a lot more than one color file. If Zed lets themes color by language one day, it gets much easier.
 
 ## Known edges
 
