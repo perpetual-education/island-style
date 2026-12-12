@@ -26,6 +26,8 @@ Sublime also colors JSON and SQL.
 
 What about React? React and JSX were clearly sent here to punish your eyes. But we'll consider adding it if people ask.
 
+Python, Ruby, something else? If people really want it, we'll add it.
+
 ## Sublime Text
 
 Tutorials always have you download VS Code and a ton of plugins. It's overpowered, it has icons everywhere, and it's distracting. Students can deal with all that later, when they actually need TypeScript and language servers. While you're learning, we want the simplest way to write code, not servers, Git and terminals all smashed into one big mysterious box. A text editor should be for editing text. That's why our students have always used Sublime Text.
