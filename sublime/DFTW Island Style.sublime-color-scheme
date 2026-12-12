@@ -4,8 +4,8 @@
 	// you can see where one stops and the next starts. The doors between them (the doctype, <style>,
 	// <script>) stay quiet. From Design for the Web, at Perpetual Education.
 	// Install: put this file in Sublime's Packages/User folder (Preferences > Browse Packages),
-	// then Preferences > Select Color Scheme > Island Style.
-	"name": "Island Style",
+	// then Preferences > Select Color Scheme > DFTW Island Style.
+	"name": "DFTW Island Style",
 	"author": "Perpetual Education",
 	"variables": {
 		"ground": "#0e0a12",

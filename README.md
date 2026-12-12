@@ -8,9 +8,9 @@ They're the same colors as the code on perpetual.education, so what you see in a
 
 ## Sublime Text
 
-1. Download [`sublime/Island Style.sublime-color-scheme`](sublime/Island%20Style.sublime-color-scheme).
+1. Download [`sublime/DFTW Island Style.sublime-color-scheme`](sublime/DFTW%20Island%20Style.sublime-color-scheme).
 2. Put it in Sublime's `Packages/User` folder (Preferences → Browse Packages).
-3. Pick it: Preferences → Select Color Scheme → Island Style.
+3. Pick it: Preferences → Select Color Scheme → DFTW Island Style.
 
 Vue files need a Vue syntax package (Package Control: "Vue Syntax Highlight").
 
