@@ -1,80 +1,109 @@
 {
-	// Island Style: syntax colors where every language is its own island. Each language wears its own
+	// PE Island Style: syntax colors where every language is its own island. Each language wears its own
 	// colors, and where languages mix - PHP in HTML, CSS in a <style>, JavaScript in a <script> -
 	// you can see where one stops and the next starts. The doors between them (the doctype, <style>,
 	// <script>) stay quiet. From Perpetual Education, for all its courses.
+	// Built from colors.json by build.py (github.com/perpetual-education/island-style).
 	// Install: put this file in Sublime's Packages/User folder (Preferences > Browse Packages),
 	// then Preferences > Select Color Scheme > PE Island Style.
 	"name": "PE Island Style",
 	"author": "Perpetual Education",
 	"variables": {
-		"ground": "#0e0a12",
-		"text": "#ffffffb3",
-		"bright": "#ffffff",
-		"comment": "#ffffff66",
+		"editor-background": "#0e0a12",
+		"editor-text": "#ffffffb3",
+		"editor-bright": "#ffffff",
+		"editor-comment": "#ffffff66",
+		"editor-cursor": "#ffffff",
+		"editor-selection": "#ffffff26",
+		"editor-line-highlight": "#ffffff0d",
+		"editor-line-number": "#ffffff40",
+		"editor-guide": "#ffffff14",
+		"editor-guide-active": "#ffffff33",
 
 		"html-tag": "#ff8904",
 		"html-attribute": "#ffb86a",
-		"html-string": "#ffd6a8",
+		"html-string": "#ffd6a7",
 		"html-punctuation": "#ff6900",
+
+		"css-selector": "#8ec5ff",
+		"css-property": "#51a2ff",
+		"css-string": "#bedbff",
+		"css-number": "#8ec5ff",
+		"css-unit": "#8ec5ff",
+		"css-keyword": "#2b7fff",
+		"css-punctuation": "#2b7fff",
+		"css-class": "#51a2ff",
+		"css-custom-property": "#fda5d5",
+
+		"javascript-keyword": "#fdc700",
+		"javascript-function": "#ffdf20",
+		"javascript-string": "#fff085",
+		"javascript-number": "#f0b100",
+		"javascript-property": "#ffdf20",
+		"javascript-operator": "#fdc700",
+		"javascript-punctuation": "#f0b100",
 
 		"around-php-tag": "#00bcff",
 		"around-php-attribute": "#74d4ff",
 		"around-php-string": "#b8e6fe",
 		"around-php-punctuation": "#00a6f4",
 
+		"around-vue-tag": "#00d5be",
+		"around-vue-attribute": "#46ecd5",
+		"around-vue-string": "#96f7e4",
+		"around-vue-punctuation": "#00bba7",
+
 		"php-keyword": "#c27aff",
+		"php-tag": "#c27aff",
+		"php-attribute": "#dab2ff",
 		"php-function": "#dab2ff",
 		"php-variable": "#e9d4ff",
 		"php-string": "#f3e8ff",
+		"php-number": "#dab2ff",
+		"php-operator": "#dab2ff",
+		"php-delimiter": "#ad46ff",
+		"php-meta": "#ad46ff",
 		"php-punctuation": "#ad46ff",
+		"php-special": "#ad46ff",
 
-		"css-property": "#50a2ff",
-		"css-selector": "#8ec5ff",
-		"css-string": "#bedbff",
-		"css-keyword": "#2b7fff",
-		"css-custom-property": "#fda5d5",
+		"vue-keyword": "#05df72",
+		"vue-function": "#7bf1a8",
+		"vue-string": "#b9f8cf",
+		"vue-number": "#00c950",
+		"vue-property": "#7bf1a8",
+		"vue-tag": "#05df72",
+		"vue-attribute": "#7bf1a8",
+		"vue-island": "#7bf1a8",
+		"vue-punctuation": "#00c950",
 
-		"js-keyword": "#fdc700",
-		"js-function": "#ffdf20",
-		"js-string": "#fff085",
-		"js-number": "#f0b100",
-
-		"json-key": "#ffd230",
+		"json-property": "#ffd230",
 		"json-string": "#fee685",
 		"json-number": "#ffb900",
 		"json-punctuation": "#fe9a00",
 
 		"sql-keyword": "#5b9bd5",
 		"sql-function": "#84b4e0",
+		"sql-property": "#84b4e0",
 		"sql-string": "#adcdea",
 		"sql-number": "#497caa",
-
-		"vue": "#05df72",
-		"vue-island": "#7bf1a8",
-
-		"around-vue-tag": "#00d5be",
-		"around-vue-attribute": "#46edd5",
-		"around-vue-string": "#96f7e4",
-		"around-vue-punctuation": "#00bba7"
+		"sql-operator": "#5b9bd5",
+		"sql-punctuation": "#3b658a"
 	},
 	"globals": {
-		"background": "var(ground)",
-		"foreground": "var(text)",
-		"caret": "var(bright)",
-		"line_highlight": "#ffffff0d",
-		"selection": "#ffffff26",
-		"gutter_foreground": "#ffffff40",
-		"guide": "#ffffff14",
-		"active_guide": "#ffffff33"
+		"background": "var(editor-background)",
+		"foreground": "var(editor-text)",
+		"caret": "var(editor-cursor)",
+		"line_highlight": "var(editor-line-highlight)",
+		"selection": "var(editor-selection)",
+		"gutter_foreground": "var(editor-line-number)",
+		"guide": "var(editor-guide)",
+		"active_guide": "var(editor-guide-active)"
 	},
 	// Sublime ranks a rule by how deep its match goes, so the islands rules name both the PHP file
 	// (embedding.php) and its HTML (text.html) to win over the plain HTML ones; and the HTML rules
 	// leave out embedded code (- source), so a string in PHP, CSS or JavaScript keeps that language's color.
-	// JavaScript rules name JSX and TypeScript too: a Vue file's <script> is read as JSX (source.jsx),
-	// and lang='ts' as TypeScript, so source.js alone would leave them plain.
 	"rules": [
-		{ "name": "Comments", "scope": "comment, punctuation.definition.comment", "foreground": "var(comment)", "font_style": "italic" },
+		{ "name": "Comments", "scope": "comment, punctuation.definition.comment", "foreground": "var(editor-comment)", "font_style": "italic" },
 
 		{ "name": "HTML tags", "scope": "text.html entity.name.tag - source", "foreground": "var(html-tag)" },
 		{ "name": "HTML tag brackets", "scope": "text.html punctuation.definition.tag - source", "foreground": "var(html-punctuation)" },
@@ -86,38 +115,38 @@
 		{ "name": "Islands: its attributes", "scope": "embedding.php text.html entity.other.attribute-name - source", "foreground": "var(around-php-attribute)" },
 		{ "name": "Islands: its attribute values", "scope": "embedding.php text.html string.quoted - source", "foreground": "var(around-php-string)" },
 
-		{ "name": "Doors: style and script tags and the doctype, quiet. Sublime colors the doctype's <! before its own scope opens, so it's the one opening bracket outside any tag (- meta.tag)", "scope": "entity.name.tag.style.html, entity.name.tag.script.html, meta.tag.style.begin.html punctuation.definition.tag, meta.tag.style.end.html punctuation.definition.tag, meta.tag.script.begin.html punctuation.definition.tag, meta.tag.script.end.html punctuation.definition.tag, meta.tag.sgml.doctype.html, meta.tag.sgml.doctype.html punctuation.definition.tag, text.html punctuation.definition.tag.begin.html - meta.tag, meta.tag.sgml.doctype.html keyword, meta.tag.sgml.doctype.html entity", "foreground": "var(text)" },
-
+		{ "name": "Doors: style and script tags and the doctype, quiet. Sublime colors the doctype's <! before its own scope opens, so it's the one opening bracket outside any tag (- meta.tag)", "scope": "entity.name.tag.style.html, entity.name.tag.script.html, meta.tag.style.begin.html punctuation.definition.tag, meta.tag.style.end.html punctuation.definition.tag, meta.tag.script.begin.html punctuation.definition.tag, meta.tag.script.end.html punctuation.definition.tag, meta.tag.sgml.doctype.html, meta.tag.sgml.doctype.html punctuation.definition.tag, text.html punctuation.definition.tag.begin.html - meta.tag, meta.tag.sgml.doctype.html keyword, meta.tag.sgml.doctype.html entity", "foreground": "var(editor-text)" },
 
 		{ "name": "Islands: the HTML around Vue (teal, next to Vue's green)", "scope": "text.html.vue entity.name.tag - source", "foreground": "var(around-vue-tag)" },
 		{ "name": "Islands: its tag brackets", "scope": "text.html.vue punctuation.definition.tag - source", "foreground": "var(around-vue-punctuation)" },
 		{ "name": "Islands: its attributes", "scope": "text.html.vue entity.other.attribute-name - source - meta.directive.vue", "foreground": "var(around-vue-attribute)" },
 		{ "name": "Islands: its attribute values", "scope": "text.html.vue string.quoted - source - meta.directive.vue", "foreground": "var(around-vue-string)" },
 
-
-		{ "name": "PHP tags", "scope": "punctuation.section.embedded.begin.php, punctuation.section.embedded.end.php", "foreground": "var(php-punctuation)" },
+		{ "name": "PHP tags", "scope": "punctuation.section.embedded.begin.php, punctuation.section.embedded.end.php", "foreground": "var(php-delimiter)" },
 		{ "name": "PHP keywords", "scope": "source.php keyword, source.php storage", "foreground": "var(php-keyword)" },
 		{ "name": "PHP functions", "scope": "source.php entity.name.function, source.php support.function, source.php variable.function", "foreground": "var(php-function)" },
 		{ "name": "PHP variables", "scope": "source.php variable", "foreground": "var(php-variable)" },
 		{ "name": "PHP strings", "scope": "source.php string", "foreground": "var(php-string)" },
-		{ "name": "PHP numbers and operators", "scope": "source.php constant.numeric, source.php keyword.operator", "foreground": "var(php-function)" },
+		{ "name": "PHP numbers", "scope": "source.php constant.numeric", "foreground": "var(php-number)" },
+		{ "name": "PHP operators", "scope": "source.php keyword.operator", "foreground": "var(php-operator)" },
 		{ "name": "PHP punctuation", "scope": "source.php punctuation", "foreground": "var(php-punctuation)" },
 
 		{ "name": "CSS properties", "scope": "source.css support.type.property-name", "foreground": "var(css-property)" },
 		{ "name": "CSS selectors", "scope": "source.css entity.name.tag, source.css entity.other.attribute-name, source.css entity.other.pseudo-class", "foreground": "var(css-selector)" },
-		{ "name": "CSS values", "scope": "source.css constant, source.css support.constant, source.css keyword.other.unit", "foreground": "var(css-selector)" },
+		{ "name": "CSS values", "scope": "source.css constant, source.css support.constant, source.css keyword.other.unit", "foreground": "var(css-number)" },
 		{ "name": "CSS strings", "scope": "source.css string", "foreground": "var(css-string)" },
-		{ "name": "CSS at-rules", "scope": "source.css keyword, source.css punctuation", "foreground": "var(css-keyword)" },
+		{ "name": "CSS at-rules", "scope": "source.css keyword", "foreground": "var(css-keyword)" },
+		{ "name": "CSS punctuation", "scope": "source.css punctuation", "foreground": "var(css-punctuation)" },
 		{ "name": "CSS custom properties", "scope": "source.css variable.other.custom-property, source.css entity.other.custom-property", "foreground": "var(css-custom-property)" },
 
-		{ "name": "JavaScript keywords", "scope": "source.js keyword, source.jsx keyword, source.ts keyword, source.tsx keyword, source.js storage, source.jsx storage, source.ts storage, source.tsx storage", "foreground": "var(js-keyword)" },
-		{ "name": "JavaScript functions", "scope": "source.js entity.name.function, source.jsx entity.name.function, source.ts entity.name.function, source.tsx entity.name.function, source.js variable.function, source.jsx variable.function, source.ts variable.function, source.tsx variable.function, source.js support.function, source.jsx support.function, source.ts support.function, source.tsx support.function", "foreground": "var(js-function)" },
-		{ "name": "JavaScript properties", "scope": "source.js meta.property, source.jsx meta.property, source.ts meta.property, source.tsx meta.property, source.js variable.other.object.property, source.jsx variable.other.object.property, source.ts variable.other.object.property, source.tsx variable.other.object.property", "foreground": "var(js-function)" },
-		{ "name": "JavaScript strings", "scope": "source.js string, source.jsx string, source.ts string, source.tsx string", "foreground": "var(js-string)" },
-		{ "name": "JavaScript numbers", "scope": "source.js constant.numeric, source.jsx constant.numeric, source.ts constant.numeric, source.tsx constant.numeric, source.js constant.language, source.jsx constant.language, source.ts constant.language, source.tsx constant.language", "foreground": "var(js-number)" },
-		{ "name": "JavaScript punctuation", "scope": "source.js punctuation, source.jsx punctuation, source.ts punctuation, source.tsx punctuation", "foreground": "var(js-number)" },
+		{ "name": "JavaScript keywords", "scope": "source.js keyword, source.jsx keyword, source.ts keyword, source.tsx keyword, source.js storage, source.jsx storage, source.ts storage, source.tsx storage", "foreground": "var(javascript-keyword)" },
+		{ "name": "JavaScript functions", "scope": "source.js entity.name.function, source.jsx entity.name.function, source.ts entity.name.function, source.tsx entity.name.function, source.js variable.function, source.jsx variable.function, source.ts variable.function, source.tsx variable.function, source.js support.function, source.jsx support.function, source.ts support.function, source.tsx support.function", "foreground": "var(javascript-function)" },
+		{ "name": "JavaScript properties", "scope": "source.js meta.property, source.jsx meta.property, source.ts meta.property, source.tsx meta.property, source.js variable.other.object.property, source.jsx variable.other.object.property, source.ts variable.other.object.property, source.tsx variable.other.object.property", "foreground": "var(javascript-property)" },
+		{ "name": "JavaScript strings", "scope": "source.js string, source.jsx string, source.ts string, source.tsx string", "foreground": "var(javascript-string)" },
+		{ "name": "JavaScript numbers", "scope": "source.js constant.numeric, source.jsx constant.numeric, source.ts constant.numeric, source.tsx constant.numeric, source.js constant.language, source.jsx constant.language, source.ts constant.language, source.tsx constant.language", "foreground": "var(javascript-number)" },
+		{ "name": "JavaScript punctuation", "scope": "source.js punctuation, source.jsx punctuation, source.ts punctuation, source.tsx punctuation", "foreground": "var(javascript-punctuation)" },
 
-		{ "name": "JSON keys", "scope": "source.json meta.mapping.key string", "foreground": "var(json-key)" },
+		{ "name": "JSON keys", "scope": "source.json meta.mapping.key string", "foreground": "var(json-property)" },
 		{ "name": "JSON strings", "scope": "source.json string - meta.mapping.key", "foreground": "var(json-string)" },
 		{ "name": "JSON numbers", "scope": "source.json constant", "foreground": "var(json-number)" },
 		{ "name": "JSON punctuation", "scope": "source.json punctuation", "foreground": "var(json-punctuation)" },
@@ -130,9 +159,9 @@
 		// Vue last: in a tie, the later rule wins, and these have to beat the JavaScript rules above.
 		// They say source.js, not source: Sublime weighs the deepest matches most, so the JavaScript
 		// rules' source.js (two parts) would outscore a one-part source at the same depth.
-		{ "name": "Vue: the template tag is a door too (the Vue package names it; plain HTML doesn't)", "scope": "entity.name.tag.template.html, meta.tag.template.begin.html punctuation.definition.tag, meta.tag.template.end.html punctuation.definition.tag", "foreground": "var(text)" },
-		{ "name": "Vue islands: directives (v-if, v-for, @, :) and the {{ }} around an expression - the expression inside stays JavaScript", "scope": "text.html.vue meta.directive.vue keyword, text.html.vue meta.directive.vue punctuation.separator, text.html.vue meta.directive.vue entity.other.attribute-name, meta.embedded.expression.vue punctuation.section.embedded, text.html.vue punctuation.section.embedded.begin.vue, text.html.vue punctuation.section.embedded.end.vue", "foreground": "var(vue)" },
-		{ "name": "Vue: a file's imports are plain - go get the stuff (the site's sections do the same)", "scope": "text.html.vue meta.import, text.html.vue meta.import keyword, text.html.vue meta.import storage, text.html.vue meta.import entity.name.function, text.html.vue meta.import variable.function, text.html.vue meta.import support.function, text.html.vue meta.import meta.property, text.html.vue meta.import variable.other.object.property, text.html.vue meta.import string, text.html.vue meta.import constant.numeric, text.html.vue meta.import constant.language, text.html.vue meta.import punctuation", "foreground": "var(text)" },
+		{ "name": "Vue: the template tag is a door too (the Vue package names it; plain HTML doesn't)", "scope": "entity.name.tag.template.html, meta.tag.template.begin.html punctuation.definition.tag, meta.tag.template.end.html punctuation.definition.tag", "foreground": "var(editor-text)" },
+		{ "name": "Vue islands: directives (v-if, v-for, @, :) and the {{ }} around an expression - the expression inside stays JavaScript", "scope": "text.html.vue meta.directive.vue keyword, text.html.vue meta.directive.vue punctuation.separator, text.html.vue meta.directive.vue entity.other.attribute-name, meta.embedded.expression.vue punctuation.section.embedded, text.html.vue punctuation.section.embedded.begin.vue, text.html.vue punctuation.section.embedded.end.vue", "foreground": "var(vue-keyword)" },
+		{ "name": "Vue: a file's imports are plain - go get the stuff (the site's sections do the same)", "scope": "text.html.vue meta.import, text.html.vue meta.import keyword, text.html.vue meta.import storage, text.html.vue meta.import entity.name.function, text.html.vue meta.import variable.function, text.html.vue meta.import support.function, text.html.vue meta.import meta.property, text.html.vue meta.import variable.other.object.property, text.html.vue meta.import string, text.html.vue meta.import constant.numeric, text.html.vue meta.import constant.language, text.html.vue meta.import punctuation", "foreground": "var(editor-text)" },
 		{ "name": "Vue: what's on a door that changes meaning (setup, scoped, lang) in Vue's green", "scope": "text.html.vue meta.tag.script.begin.html entity.other.attribute-name, text.html.vue meta.tag.style.begin.html entity.other.attribute-name, text.html.vue meta.tag.template.begin.html entity.other.attribute-name", "foreground": "var(vue-island)" },
 		{ "name": "Vue islands are all green: a {{ }} and a directive's value, contents and all (Derek, 2026-12-12: \"all green is better than not knowing\") - built from the JavaScript rules so each wins", "scope": "meta.embedded.expression.vue, meta.directive.value.vue, meta.embedded.expression.vue source.js keyword, meta.embedded.expression.vue source.js storage, meta.embedded.expression.vue source.js entity.name.function, meta.embedded.expression.vue source.js variable.function, meta.embedded.expression.vue source.js support.function, meta.embedded.expression.vue source.js meta.property, meta.embedded.expression.vue source.js variable.other.object.property, meta.embedded.expression.vue source.js string, meta.embedded.expression.vue source.js constant.numeric, meta.embedded.expression.vue source.js constant.language, meta.embedded.expression.vue source.js punctuation", "foreground": "var(vue-island)" }
 	]

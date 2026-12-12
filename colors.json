@@ -1,0 +1,177 @@
+{
+	"about": "PE Island Style's colors, the one place they're set. build.py writes every editor's file and the CSS from this. Each language names palette colors for its roles; change a color here, run python3 build.py, and it changes everywhere.",
+
+	"palette": {
+		"about": "Tailwind's palette, the same values Perpetual Education's site uses, plus MySQL's steel blue for SQL with its mixes (toward white to lighten, toward black to darken).",
+
+		"orange-200": "oklch(90.1% 0.076 70.697)",
+		"orange-300": "oklch(83.7% 0.128 66.29)",
+		"orange-400": "oklch(75% 0.183 55.934)",
+		"orange-500": "oklch(70.5% 0.213 47.604)",
+
+		"sky-200": "oklch(90.1% 0.058 230.902)",
+		"sky-300": "oklch(82.8% 0.111 230.318)",
+		"sky-400": "oklch(74.6% 0.16 232.661)",
+		"sky-500": "oklch(68.5% 0.169 237.323)",
+
+		"teal-200": "oklch(91% 0.096 180.426)",
+		"teal-300": "oklch(85.5% 0.138 181.071)",
+		"teal-400": "oklch(77.7% 0.152 181.912)",
+		"teal-500": "oklch(70.4% 0.14 182.503)",
+
+		"purple-100": "oklch(94.6% 0.033 307.174)",
+		"purple-200": "oklch(90.2% 0.063 306.703)",
+		"purple-300": "oklch(82.7% 0.119 306.383)",
+		"purple-400": "oklch(71.4% 0.203 305.504)",
+		"purple-500": "oklch(62.7% 0.265 303.9)",
+
+		"blue-200": "oklch(88.2% 0.059 254.128)",
+		"blue-300": "oklch(80.9% 0.105 251.813)",
+		"blue-400": "oklch(70.7% 0.165 254.624)",
+		"blue-500": "oklch(62.3% 0.214 259.815)",
+
+		"pink-300": "oklch(82.3% 0.12 346.018)",
+
+		"yellow-200": "oklch(94.5% 0.129 101.54)",
+		"yellow-300": "oklch(90.5% 0.182 98.111)",
+		"yellow-400": "oklch(85.2% 0.199 91.936)",
+		"yellow-500": "oklch(79.5% 0.184 86.047)",
+
+		"green-200": "oklch(92.5% 0.084 155.995)",
+		"green-300": "oklch(87.1% 0.15 154.449)",
+		"green-400": "oklch(79.2% 0.209 151.711)",
+		"green-500": "oklch(72.3% 0.219 149.579)",
+
+		"amber-200": "oklch(92.4% 0.12 95.746)",
+		"amber-300": "oklch(87.9% 0.169 91.605)",
+		"amber-400": "oklch(82.8% 0.189 84.429)",
+		"amber-500": "oklch(76.9% 0.188 70.08)",
+
+		"sql-blue": "#5b9bd5",
+		"sql-blue-light": { "mix": ["sql-blue", 75, "white"] },
+		"sql-blue-lighter": { "mix": ["sql-blue", 50, "white"] },
+		"sql-blue-dark": { "mix": ["sql-blue", 80, "black"] },
+		"sql-blue-darker": { "mix": ["sql-blue", 65, "black"] }
+	},
+
+	"editor": {
+		"about": "What every file shares: the ground, plain text, comments, and the editor's own marks. Selection is one soft white everywhere - an editor allows one selection color, so it can't follow the island it's in.",
+
+		"background": "#0e0a12",
+		"text": "#ffffffb3",
+		"bright": "#ffffff",
+		"comment": "#ffffff66",
+		"cursor": "#ffffff",
+		"selection": "#ffffff26",
+		"line-highlight": "#ffffff0d",
+		"line-number": "#ffffff40",
+		"guide": "#ffffff14",
+		"guide-active": "#ffffff33"
+	},
+
+	"languages": {
+		"html": {
+			"about": "Orange. Markdown shows as HTML.",
+			"also": ["markdown"],
+			"bar": "orange-500",
+			"tag": "orange-400",
+			"attribute": "orange-300",
+			"string": "orange-200",
+			"punctuation": "orange-500"
+		},
+
+		"css": {
+			"about": "Blue. Custom properties are the design system's words, so they're pink, where they're set and inside var().",
+			"bar": "blue-500",
+			"selector": "blue-300",
+			"property": "blue-400",
+			"string": "blue-200",
+			"number": "blue-300",
+			"unit": "blue-300",
+			"keyword": "blue-500",
+			"punctuation": "blue-500",
+			"class": "blue-400",
+			"custom-property": "pink-300"
+		},
+
+		"javascript": {
+			"about": "Yellow.",
+			"bar": "yellow-500",
+			"keyword": "yellow-400",
+			"function": "yellow-300",
+			"string": "yellow-200",
+			"number": "yellow-500",
+			"property": "yellow-300",
+			"operator": "yellow-400",
+			"punctuation": "yellow-500"
+		},
+
+		"around-php": {
+			"about": "The HTML in a PHP file, between its PHP tags: sky, next to PHP's purple, so you can see where the PHP starts and stops.",
+			"tag": "sky-400",
+			"attribute": "sky-300",
+			"string": "sky-200",
+			"punctuation": "sky-500"
+		},
+
+		"around-vue": {
+			"about": "The HTML in a Vue file's template: teal, next to Vue's green, the way the HTML around PHP is sky next to PHP's purple.",
+			"tag": "teal-400",
+			"attribute": "teal-300",
+			"string": "teal-200",
+			"punctuation": "teal-500"
+		},
+
+		"php": {
+			"about": "Purple. Its tags and attributes only show where islands are off; with them on, a PHP file's HTML is the HTML around PHP.",
+			"bar": "purple-500",
+			"keyword": "purple-400",
+			"tag": "purple-400",
+			"attribute": "purple-300",
+			"function": "purple-300",
+			"variable": "purple-200",
+			"string": "purple-100",
+			"number": "purple-300",
+			"operator": "purple-300",
+			"delimiter": "purple-500",
+			"meta": "purple-500",
+			"punctuation": "purple-500",
+			"special": "purple-500"
+		},
+
+		"vue": {
+			"about": "Green. Vue's own bits - {{ }} and directives like v-if and @click - are islands, all green.",
+			"bar": "green-500",
+			"keyword": "green-400",
+			"function": "green-300",
+			"string": "green-200",
+			"number": "green-500",
+			"property": "green-300",
+			"tag": "green-400",
+			"attribute": "green-300",
+			"island": "green-300",
+			"punctuation": "green-500"
+		},
+
+		"json": {
+			"about": "Amber: data.",
+			"bar": "amber-500",
+			"property": "amber-300",
+			"string": "amber-200",
+			"number": "amber-400",
+			"punctuation": "amber-500"
+		},
+
+		"sql": {
+			"about": "The steel blue of MySQL's dolphin.",
+			"bar": "sql-blue",
+			"keyword": "sql-blue",
+			"function": "sql-blue-light",
+			"property": "sql-blue-light",
+			"string": "sql-blue-lighter",
+			"number": "sql-blue-dark",
+			"operator": "sql-blue",
+			"punctuation": "sql-blue-darker"
+		}
+	}
+}

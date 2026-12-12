@@ -15,6 +15,13 @@
 				"editor.active_line.background": "#ffffff0d",
 				"editor.indent_guide": "#ffffff14",
 				"editor.indent_guide_active": "#ffffff33",
+				"players": [
+					{
+						"cursor": "#ffffff",
+						"background": "#ffffff",
+						"selection": "#ffffff26"
+					}
+				],
 				"syntax": {
 					"comment": {
 						"color": "#ffffff66"
@@ -44,7 +51,7 @@
 						"color": "#ffb86a"
 					},
 					"html.string": {
-						"color": "#ffd6a8"
+						"color": "#ffd6a7"
 					},
 					"around_php": {
 						"color": "#ffffffb3"
@@ -71,7 +78,7 @@
 						"color": "#00d5be"
 					},
 					"around_vue.attribute": {
-						"color": "#46edd5"
+						"color": "#46ecd5"
 					},
 					"around_vue.string": {
 						"color": "#96f7e4"
@@ -113,7 +120,7 @@
 						"color": "#ffffff66"
 					},
 					"css.property": {
-						"color": "#50a2ff"
+						"color": "#51a2ff"
 					},
 					"css.selector": {
 						"color": "#8ec5ff"

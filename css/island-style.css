@@ -1,0 +1,273 @@
+/* PE Island Style: syntax colors where every language is its own island. From Perpetual Education.
+   Built from colors.json by build.py - change a color there, not here.
+
+   Every color is a custom property: --island-<palette color>, then --island-<language>-<role>,
+   which the blocks below hand to the --code-* names a code pane reads (CodeStudy reads them as
+   they are). For your own highlighter, read the --island-<language>-<role> ones. */
+
+:root {
+	--island-orange-200: oklch(90.1% 0.076 70.697);
+	--island-orange-300: oklch(83.7% 0.128 66.29);
+	--island-orange-400: oklch(75% 0.183 55.934);
+	--island-orange-500: oklch(70.5% 0.213 47.604);
+	--island-sky-200: oklch(90.1% 0.058 230.902);
+	--island-sky-300: oklch(82.8% 0.111 230.318);
+	--island-sky-400: oklch(74.6% 0.16 232.661);
+	--island-sky-500: oklch(68.5% 0.169 237.323);
+	--island-teal-200: oklch(91% 0.096 180.426);
+	--island-teal-300: oklch(85.5% 0.138 181.071);
+	--island-teal-400: oklch(77.7% 0.152 181.912);
+	--island-teal-500: oklch(70.4% 0.14 182.503);
+	--island-purple-100: oklch(94.6% 0.033 307.174);
+	--island-purple-200: oklch(90.2% 0.063 306.703);
+	--island-purple-300: oklch(82.7% 0.119 306.383);
+	--island-purple-400: oklch(71.4% 0.203 305.504);
+	--island-purple-500: oklch(62.7% 0.265 303.9);
+	--island-blue-200: oklch(88.2% 0.059 254.128);
+	--island-blue-300: oklch(80.9% 0.105 251.813);
+	--island-blue-400: oklch(70.7% 0.165 254.624);
+	--island-blue-500: oklch(62.3% 0.214 259.815);
+	--island-pink-300: oklch(82.3% 0.12 346.018);
+	--island-yellow-200: oklch(94.5% 0.129 101.54);
+	--island-yellow-300: oklch(90.5% 0.182 98.111);
+	--island-yellow-400: oklch(85.2% 0.199 91.936);
+	--island-yellow-500: oklch(79.5% 0.184 86.047);
+	--island-green-200: oklch(92.5% 0.084 155.995);
+	--island-green-300: oklch(87.1% 0.15 154.449);
+	--island-green-400: oklch(79.2% 0.209 151.711);
+	--island-green-500: oklch(72.3% 0.219 149.579);
+	--island-amber-200: oklch(92.4% 0.12 95.746);
+	--island-amber-300: oklch(87.9% 0.169 91.605);
+	--island-amber-400: oklch(82.8% 0.189 84.429);
+	--island-amber-500: oklch(76.9% 0.188 70.08);
+	--island-sql-blue: #5b9bd5;
+	--island-sql-blue-light: color-mix(in srgb, var(--island-sql-blue) 75%, white);
+	--island-sql-blue-lighter: color-mix(in srgb, var(--island-sql-blue) 50%, white);
+	--island-sql-blue-dark: color-mix(in srgb, var(--island-sql-blue) 80%, black);
+	--island-sql-blue-darker: color-mix(in srgb, var(--island-sql-blue) 65%, black);
+
+	--island-editor-background: #0e0a12;
+	--island-editor-text: #ffffffb3;
+	--island-editor-bright: #ffffff;
+	--island-editor-comment: #ffffff66;
+	--island-editor-cursor: #ffffff;
+	--island-editor-selection: #ffffff26;
+	--island-editor-line-highlight: #ffffff0d;
+	--island-editor-line-number: #ffffff40;
+	--island-editor-guide: #ffffff14;
+	--island-editor-guide-active: #ffffff33;
+
+	--island-html-bar: var(--island-orange-500);
+	--island-html-tag: var(--island-orange-400);
+	--island-html-attribute: var(--island-orange-300);
+	--island-html-string: var(--island-orange-200);
+	--island-html-punctuation: var(--island-orange-500);
+
+	--island-css-bar: var(--island-blue-500);
+	--island-css-selector: var(--island-blue-300);
+	--island-css-property: var(--island-blue-400);
+	--island-css-string: var(--island-blue-200);
+	--island-css-number: var(--island-blue-300);
+	--island-css-unit: var(--island-blue-300);
+	--island-css-keyword: var(--island-blue-500);
+	--island-css-punctuation: var(--island-blue-500);
+	--island-css-class: var(--island-blue-400);
+	--island-css-custom-property: var(--island-pink-300);
+
+	--island-javascript-bar: var(--island-yellow-500);
+	--island-javascript-keyword: var(--island-yellow-400);
+	--island-javascript-function: var(--island-yellow-300);
+	--island-javascript-string: var(--island-yellow-200);
+	--island-javascript-number: var(--island-yellow-500);
+	--island-javascript-property: var(--island-yellow-300);
+	--island-javascript-operator: var(--island-yellow-400);
+	--island-javascript-punctuation: var(--island-yellow-500);
+
+	--island-around-php-tag: var(--island-sky-400);
+	--island-around-php-attribute: var(--island-sky-300);
+	--island-around-php-string: var(--island-sky-200);
+	--island-around-php-punctuation: var(--island-sky-500);
+
+	--island-around-vue-tag: var(--island-teal-400);
+	--island-around-vue-attribute: var(--island-teal-300);
+	--island-around-vue-string: var(--island-teal-200);
+	--island-around-vue-punctuation: var(--island-teal-500);
+
+	--island-php-bar: var(--island-purple-500);
+	--island-php-keyword: var(--island-purple-400);
+	--island-php-tag: var(--island-purple-400);
+	--island-php-attribute: var(--island-purple-300);
+	--island-php-function: var(--island-purple-300);
+	--island-php-variable: var(--island-purple-200);
+	--island-php-string: var(--island-purple-100);
+	--island-php-number: var(--island-purple-300);
+	--island-php-operator: var(--island-purple-300);
+	--island-php-delimiter: var(--island-purple-500);
+	--island-php-meta: var(--island-purple-500);
+	--island-php-punctuation: var(--island-purple-500);
+	--island-php-special: var(--island-purple-500);
+
+	--island-vue-bar: var(--island-green-500);
+	--island-vue-keyword: var(--island-green-400);
+	--island-vue-function: var(--island-green-300);
+	--island-vue-string: var(--island-green-200);
+	--island-vue-number: var(--island-green-500);
+	--island-vue-property: var(--island-green-300);
+	--island-vue-tag: var(--island-green-400);
+	--island-vue-attribute: var(--island-green-300);
+	--island-vue-island: var(--island-green-300);
+	--island-vue-punctuation: var(--island-green-500);
+
+	--island-json-bar: var(--island-amber-500);
+	--island-json-property: var(--island-amber-300);
+	--island-json-string: var(--island-amber-200);
+	--island-json-number: var(--island-amber-400);
+	--island-json-punctuation: var(--island-amber-500);
+
+	--island-sql-bar: var(--island-sql-blue);
+	--island-sql-keyword: var(--island-sql-blue);
+	--island-sql-function: var(--island-sql-blue-light);
+	--island-sql-property: var(--island-sql-blue-light);
+	--island-sql-string: var(--island-sql-blue-lighter);
+	--island-sql-number: var(--island-sql-blue-dark);
+	--island-sql-operator: var(--island-sql-blue);
+	--island-sql-punctuation: var(--island-sql-blue-darker);
+
+	/* What every language shares. */
+	--code-text-color: var(--island-editor-text);
+	--code-comment-color: var(--island-editor-comment);
+}
+
+/* HTML - Orange. Markdown shows as HTML. */
+[data-language="html"],
+[data-language="markdown"] {
+	--code-language-bar-color: var(--island-html-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-tag-color: var(--island-html-tag);
+	--code-attribute-color: var(--island-html-attribute);
+	--code-string-color: var(--island-html-string);
+	--code-punctuation-color: var(--island-html-punctuation);
+}
+
+/* CSS - Blue. Custom properties are the design system's words, so they're pink, where they're set and inside var(). */
+[data-language="css"] {
+	--code-language-bar-color: var(--island-css-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-selector-color: var(--island-css-selector);
+	--code-property-color: var(--island-css-property);
+	--code-string-color: var(--island-css-string);
+	--code-number-color: var(--island-css-number);
+	--code-unit-color: var(--island-css-unit);
+	--code-keyword-color: var(--island-css-keyword);
+	--code-punctuation-color: var(--island-css-punctuation);
+	--code-class-color: var(--island-css-class);
+	--code-custom-property-color: var(--island-css-custom-property);
+	--code-variable-color: var(--code-custom-property-color, var(--code-property-color));
+}
+
+/* JAVASCRIPT - Yellow. */
+[data-language="javascript"] {
+	--code-language-bar-color: var(--island-javascript-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-keyword-color: var(--island-javascript-keyword);
+	--code-function-color: var(--island-javascript-function);
+	--code-string-color: var(--island-javascript-string);
+	--code-number-color: var(--island-javascript-number);
+	--code-property-color: var(--island-javascript-property);
+	--code-operator-color: var(--island-javascript-operator);
+	--code-punctuation-color: var(--island-javascript-punctuation);
+}
+
+/* AROUND-PHP - The HTML in a PHP file, between its PHP tags: sky, next to PHP's purple, so you can see where the PHP starts and stops. */
+[data-around="php"] {
+	--code-tag-color: var(--island-around-php-tag);
+	--code-attribute-color: var(--island-around-php-attribute);
+	--code-string-color: var(--island-around-php-string);
+	--code-punctuation-color: var(--island-around-php-punctuation);
+}
+
+/* AROUND-VUE - The HTML in a Vue file's template: teal, next to Vue's green, the way the HTML around PHP is sky next to PHP's purple. */
+[data-around="vue"] {
+	--code-tag-color: var(--island-around-vue-tag);
+	--code-attribute-color: var(--island-around-vue-attribute);
+	--code-string-color: var(--island-around-vue-string);
+	--code-punctuation-color: var(--island-around-vue-punctuation);
+}
+
+/* ISLANDS */
+/* An island's plain text - a {{name}} with nothing in it the highlighter names - takes its
+   language's island color where one is set (CodeStudy marks islands data-island). */
+[data-island] {
+	color: var(--code-island-color, inherit);
+}
+
+/* WALLS */
+/* The doors between languages - PHP's <?php, <?= and ?>, a <script> or <style> tag, a .vue
+   file's section tags, the doctype - are doors, not the point, so they go to the plain code
+   color, the same everywhere. What's on a door that changes meaning - setup, scoped, lang,
+   type - keeps its color. */
+[data-wall] {
+	--code-tag-color: var(--code-text-color);
+	--code-punctuation-color: var(--code-text-color);
+	--code-meta-color: var(--code-text-color);
+	--code-delimiter-color: var(--code-text-color);
+}
+
+/* PHP - Purple. Its tags and attributes only show where islands are off; with them on, a PHP file's HTML is the HTML around PHP. */
+[data-language="php"] {
+	--code-language-bar-color: var(--island-php-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-keyword-color: var(--island-php-keyword);
+	--code-tag-color: var(--island-php-tag);
+	--code-attribute-color: var(--island-php-attribute);
+	--code-function-color: var(--island-php-function);
+	--code-variable-color: var(--island-php-variable);
+	--code-string-color: var(--island-php-string);
+	--code-number-color: var(--island-php-number);
+	--code-operator-color: var(--island-php-operator);
+	--code-delimiter-color: var(--island-php-delimiter);
+	--code-meta-color: var(--island-php-meta);
+	--code-punctuation-color: var(--island-php-punctuation);
+	--code-special-color: var(--island-php-special);
+}
+
+/* VUE - Green. Vue's own bits - {{ }} and directives like v-if and @click - are islands, all green. */
+[data-language="vue"],
+[data-pane="vue"] .code-study,
+[data-pane="vue"] .cm-content {
+	--code-language-bar-color: var(--island-vue-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-keyword-color: var(--island-vue-keyword);
+	--code-function-color: var(--island-vue-function);
+	--code-string-color: var(--island-vue-string);
+	--code-number-color: var(--island-vue-number);
+	--code-property-color: var(--island-vue-property);
+	--code-tag-color: var(--island-vue-tag);
+	--code-attribute-color: var(--island-vue-attribute);
+	--code-island-color: var(--island-vue-island);
+	--code-punctuation-color: var(--island-vue-punctuation);
+}
+
+/* JSON - Amber: data. */
+[data-language="json"] {
+	--code-language-bar-color: var(--island-json-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-property-color: var(--island-json-property);
+	--code-string-color: var(--island-json-string);
+	--code-number-color: var(--island-json-number);
+	--code-punctuation-color: var(--island-json-punctuation);
+}
+
+/* SQL - The steel blue of MySQL's dolphin. */
+[data-language="sql"],
+[data-language="sql"] .cm-content {
+	--code-language-bar-color: var(--island-sql-bar);
+	--code-background: color-mix(in srgb, var(--code-language-bar-color) 8%, black);
+	--code-keyword-color: var(--island-sql-keyword);
+	--code-function-color: var(--island-sql-function);
+	--code-property-color: var(--island-sql-property);
+	--code-string-color: var(--island-sql-string);
+	--code-number-color: var(--island-sql-number);
+	--code-operator-color: var(--island-sql-operator);
+	--code-punctuation-color: var(--island-sql-punctuation);
+}
