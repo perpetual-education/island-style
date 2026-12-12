@@ -7,23 +7,27 @@
 
 	const emit = defineEmits(['pet']);
 
-	const mood = computed(function () {
-		return props.monster.isScary ? 'scary' : 'friendly';
+	const name = computed(function () {
+		return props.monster.name ?? 'Unknown Monster';
 	});
 </script>
 
 <template>
-	<article class='monster-card' :class='mood'>
-		<h2>{{monster.name}}</h2>
+	<article class='monster-card' :class='{ scary: monster.isScary }'>
+		<h2>{{name}}</h2>
 
-		<ul v-if='monster.friends.length'>
+		<p v-if='monster.favoriteColor'>
+			Favorite color: {{monster.favoriteColor}}
+		</p>
+
+		<ul v-if='monster.friends'>
 			<li v-for='friend in monster.friends' :key='friend'>
 				{{friend}}
 			</li>
 		</ul>
 
 		<button type='button' @click='emit("pet")'>
-			Pet {{monster.name}}
+			Pet {{name}}
 		</button>
 	</article>
 </template>
@@ -32,6 +36,8 @@
 	.monster-card {
 		--card-space: 1.5rem;
 
+		display: grid;
+		gap: var(--card-space);
 		padding: var(--card-space);
 
 		&.scary {
