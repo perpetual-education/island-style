@@ -1,16 +1,34 @@
 # Island Style
 
-Syntax colors where every language is its own island. From [Perpetual Education](https://perpetual.education), for all its courses.
+Have you ever wished you could have different syntax highlighting for each language or framework in the same file? Island Style is [Perpetual Education](https://perpetual.education)'s syntax highlighter, to help you clearly tell apart the different jobs of each language.
 
-**Beta - v0.1.0-beta.1.** Made for fun and for learning, not a battle-tested system yet: a few edges are still being worked out (below). Tell us where it looks off.
+**Beta - v0.1.0-beta.1.** Made for fun and for learning, not a battle-tested system. We're still dialing in some of the colors and details. Tell us where it looks off.
 
 ![Two files in Sublime Text with PE Island Style. Left, a PHP page: the HTML in sky, the PHP in purple, the doctype, style and script tags quiet, the CSS in blue with its custom property in pink, the JavaScript in yellow. Right, a Vue component: the template's HTML in teal, Vue's own bits in green, the imports plain, the script, template and style tags quiet](images/sublime-php-and-vue.webp)
 
-A web page is several languages at once: HTML, with PHP dropped into it, CSS in a `<style>`, JavaScript in a `<script>`. Island Style gives each language its own colors, so you can see where one stops and the next starts. In a PHP template the HTML reads in one family and the PHP in another; the tags that open another language (the doctype, `<style>`, `<script>`) stay quiet, because they're the doors, not the point.
+A file often holds many languages. Is it PHP? Is it HTML? Is it CSS? Technically, it's all just text. Island Style picks out which areas are which, so you can build a clear mental model of what's being generated on the fly and what's plain text.
 
-They're the same colors as the code on perpetual.education, so what you see in a lesson is what you see in your editor.
+We've made some opinionated choices to break a file into its pieces. A block of imports is usually a normal, boring thing, so it stays plain. There's usually some logic somewhere, there's usually a template, and sometimes there are styles attached. The tags that open those parts (`<script>`, `<template>`, `<style>`, the doctype) stay quiet, so the parts themselves stand out.
+
+We use these colors on the code examples at Perpetual Education, in programs like [Design for the Web](https://perpetual.education/dftw/). Some students said it would be fun to have them in their text editor too, so here's our attempt at that.
+
+## What it supports
+
+In the order we learn them:
+
+1. HTML
+2. CSS
+3. PHP (Laravel too, since that's PHP)
+4. JavaScript
+5. Vue
+
+Sublime also colors JSON and SQL.
+
+What about React? React and JSX were clearly sent here to punish your eyes. But we'll consider adding it if people ask.
 
 ## Sublime Text
+
+Tutorials always have you download VS Code and a ton of plugins. It's overpowered, it has icons everywhere, and it's distracting. Students can deal with all that later, when they actually need TypeScript and language servers. While you're learning, we want the simplest way to write code, not servers, Git and terminals all smashed into one big mysterious box. A text editor should be for editing text. That's why our students have always used Sublime Text.
 
 1. Download [`sublime/PE Island Style.sublime-color-scheme`](sublime/PE%20Island%20Style.sublime-color-scheme).
 2. Put it in Sublime's `Packages/User` folder (Preferences → Browse Packages).
@@ -18,13 +36,9 @@ They're the same colors as the code on perpetual.education, so what you see in a
 
 Vue files need a Vue syntax package (Package Control: "Vue Syntax Highlight").
 
-## Sublime first
-
-We'd rather students keep it dead simple, with Sublime, for as long as they can. It opens fast, it stays out of the way, and there's nothing to set up before you're writing code. A color scheme is one small file you can read.
-
 ## Zed (beta)
 
-There's a Zed version too, but it's more than a theme. In Zed a theme colors code by what each piece is (a tag, a string, a keyword), never by which language it's in, so a theme alone can't tell the HTML in a PHP file from the HTML in an HTML file. So [`zed/`](zed) is an extension with its own PHP, HTML, CSS, JavaScript and Vue languages. They use the grammars Zed already has, and every color name starts with its language (`php.keyword`, `around_php.tag`). PHP hands its HTML to a language of its own, so that HTML can be sky. `zed/build.py` writes it all.
+Later in a course you might need things Sublime doesn't have. Zed seems to be the best text editor for that, so we're working on it too. Eventually we want it to work alongside everything a full-stack web app needs set up: Vue's language server, TypeScript, Intelephense and the rest. It isn't there yet.
 
 1. Download this repo.
 2. In Zed: `cmd-shift-p` → **zed: install dev extension** → pick the `zed` folder.
@@ -40,8 +54,6 @@ There's a Zed version too, but it's more than a theme. In Zed a theme colors cod
 	"Vue Islands": ["vue"]
 }
 ```
-
-What it costs: Zed connects its helpers (PHP and Vue language servers, formatting) to its own languages by name, so in these files some of them may not attach.
 
 ## Known edges
 
