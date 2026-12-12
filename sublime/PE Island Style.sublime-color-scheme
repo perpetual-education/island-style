@@ -2,10 +2,10 @@
 	// Island Style: syntax colors where every language is its own island. Each language wears its own
 	// colors, and where languages mix - PHP in HTML, CSS in a <style>, JavaScript in a <script> -
 	// you can see where one stops and the next starts. The doors between them (the doctype, <style>,
-	// <script>) stay quiet. From Design for the Web, at Perpetual Education.
+	// <script>) stay quiet. From Perpetual Education, for all its courses.
 	// Install: put this file in Sublime's Packages/User folder (Preferences > Browse Packages),
-	// then Preferences > Select Color Scheme > DFTW Island Style.
-	"name": "DFTW Island Style",
+	// then Preferences > Select Color Scheme > PE Island Style.
+	"name": "PE Island Style",
 	"author": "Perpetual Education",
 	"variables": {
 		"ground": "#0e0a12",
