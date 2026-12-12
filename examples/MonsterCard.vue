@@ -24,10 +24,10 @@
 
 <style scoped>
 	.monster-card {
-		padding: 1.5rem;
+		padding: var(--space-large);
 
 		&.scary {
-			border: 1px solid crimson;
+			border: 1px solid var(--ink-error);
 		}
 	}
 </style>
