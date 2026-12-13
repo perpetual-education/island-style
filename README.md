@@ -8,7 +8,7 @@ Have you ever wished you could have different syntax highlighting for each langu
 
 A file often holds many languages. Is it PHP? Is it HTML? Is it CSS? Technically, it's all just text. Island Style picks out which areas are which, so you can build a clear mental model of what's being generated on the fly and what's plain text.
 
-We've made some opinionated choices to break a file into its pieces. A block of imports is usually a normal, boring thing, so it stays plain. There's usually some logic somewhere, there's usually a template, and sometimes there are styles attached. The tags that open those parts (`<script>`, `<template>`, `<style>`, the doctype) stay quiet, so the parts themselves stand out.
+We've made some opinionated choices to break a file into its pieces. A block of imports is usually a normal, boring thing, so it stays plain. There's usually some logic somewhere, there's usually a template, and sometimes there are styles attached. For example, things like `<script>` and `<style>` are HTML tags, but we pushed them back to focus on the code within.
 
 We use these colors on the code examples at Perpetual Education, in programs like [Design for the Web](https://perpetual.education/dftw/). Some students said it would be fun to have them in their text editor too, so here's our attempt at that.
 
