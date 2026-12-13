@@ -10,7 +10,7 @@ A file often holds many languages. Is it PHP? Is it HTML? Is it CSS? Technically
 
 We've made some opinionated choices to break a file into its pieces. A block of imports is usually a normal, boring thing, so it stays plain. There's usually some logic somewhere, there's usually a template, and sometimes there are styles attached. For example, things like `<script>` and `<style>` are HTML tags, but we pushed them back to focus on the code within.
 
-We use these colors on the code examples at Perpetual Education, in programs like [Design for The Web](https://perpetual.education/dftw/). Some students said it would be fun to have them in their text editor too, so here's our attempt at that.
+We use these colors on the code examples at Perpetual Education, in programs like [Design for *The* Web](https://perpetual.education/dftw/). Some students said it would be fun to have them in their text editor too, so here's our attempt at that.
 
 ## What it supports
 
