@@ -1,0 +1,49 @@
+<!doctype html>
+
+<html lang='en'>
+	<head>
+		<title>Grumble</title>
+	</head>
+
+	<body>
+		<!-- CSS in an attribute -->
+		<p style='color: green; font-weight: bold;'>
+			Grumble
+		</p>
+
+		<!-- A drawing, right in the page -->
+		<svg viewBox='0 0 100 100' width='100' aria-hidden='true'>
+			<circle cx='50' cy='50' r='40' fill='green' />
+
+			<circle cx='35' cy='40' r='6' fill='white' />
+
+			<circle cx='65' cy='40' r='6' fill='white' />
+		</svg>
+
+		<!-- Data the script reads, kept as JSON -->
+		<script type='application/json' id='monster-data'>
+			{
+				"name": "Grumble",
+				"favoriteColor": "green",
+				"isScary": false
+			}
+		</script>
+
+		<ul class='monster-list'></ul>
+
+		<script>
+			const data = document.querySelector('#monster-data').textContent;
+			const monster = JSON.parse(data);
+			const list = document.querySelector('.monster-list');
+
+			// HTML in a template literal: JavaScript sees a string
+			list.innerHTML = `
+				<li class='monster-card'>
+					<h2>${monster.name}</h2>
+
+					<p>Likes ${monster.favoriteColor}</p>
+				</li>
+			`;
+		</script>
+	</body>
+</html>
