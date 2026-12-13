@@ -57,6 +57,16 @@ Later in a course you might need things Sublime doesn't have. Zed seems to be th
 }
 ```
 
+## Changing a color
+
+Every color is set in one place, [`colors.json`](colors.json). Change it there, then run:
+
+```bash
+python3 build.py
+```
+
+That rewrites the Sublime scheme, the Zed extension and [`css/island-style.css`](css/island-style.css) (the same colors as CSS custom properties, for a web page), so they all stay the same. Don't edit those built files by hand. `python3 -m unittest` checks that every built file matches `colors.json`.
+
 ## Known edges
 
 - Sublime has one background for every file; the site tints each language's code a little.
