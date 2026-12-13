@@ -30,7 +30,7 @@ Python, Ruby, something else? If people really want it, we'll add it.
 
 ## Sublime Text
 
-Tutorials always have you download VS Code and a ton of plugins. It's overpowered, it has icons everywhere, and it's distracting. Students can deal with all that later, when they actually need TypeScript and language servers. While you're learning, we want the simplest way to write code, not servers, Git and terminals all smashed into one big mysterious box. A text editor should be for editing text. That's why our students have always used Sublime Text.
+Coding tutorials seem to always rush you through downloading VS Code, setting it all up and installing a million things you don't understand. It's overpowered, it has icons everywhere, and it's distracting. Students can deal with all that later, when they actually need TypeScript and language servers. While you're learning, we want the simplest way to write code, not servers, Git and terminals all smashed into one big mysterious box. A text editor should be for editing text. That's why our students have always used Sublime Text.
 
 1. Download [`sublime/PE Island Style.sublime-color-scheme`](sublime/PE%20Island%20Style.sublime-color-scheme).
 2. Put it in Sublime's `Packages/User` folder (Preferences → Browse Packages).
