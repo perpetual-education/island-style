@@ -2,6 +2,8 @@
 
 Have you ever wished you could have different syntax highlighting for each language or framework in the same file? Island Style is [Perpetual Education](https://perpetual.education)'s syntax highlighter, to help you clearly tell apart the different jobs of each language.
 
+See it in action, with examples, at [perpetual.education/resources/island-style](https://perpetual.education/resources/island-style/).
+
 **Beta - v0.1.0-beta.1.** Made for fun and for learning, not a battle-tested system. We're still dialing in some of the colors and details. Tell us where it looks off.
 
 ![Two files in Sublime Text with PE Island Style. Left, a PHP page: the HTML in sky, the PHP in purple, the doctype, style and script tags quiet, the CSS in blue with its custom property in pink, the JavaScript in yellow. Right, a Vue component: the template's HTML in teal, Vue's own bits in green, the imports plain, the script, template and style tags quiet](images/sublime-php-and-vue.webp)
