@@ -122,9 +122,29 @@ css_hooks = {
 
 # The order the blocks are written in. Where two blocks color the same element,
 # the later one wins, so the doors (walls) come before PHP and the rest.
-css_order = ['html', 'css', 'javascript', 'around-php', 'around-vue', 'islands', 'walls', 'php', 'vue', 'json', 'sql']
+css_order = ['html', 'css', 'javascript', 'around-php', 'around-vue', 'markup', 'islands', 'walls', 'php', 'vue', 'json', 'sql']
 
 css_shared = {
+	'markup': """/* MARKUP IN A PHP STRING */
+/* HTML written inside a PHP string (echo "<li class='monster'>") is still a string, but CodeStudy
+   marks it piece by piece (data-markup), so it can read like the HTML around PHP. The string is one
+   token with one color, so each piece hands it the around-PHP color for its role. */
+[data-markup='punctuation'] {
+	--code-string-color: var(--island-around-php-punctuation);
+}
+
+[data-markup='tag'] {
+	--code-string-color: var(--island-around-php-tag);
+}
+
+[data-markup='attribute'] {
+	--code-string-color: var(--island-around-php-attribute);
+}
+
+[data-markup='value'] {
+	--code-string-color: var(--island-around-php-string);
+}
+""",
 	'islands': """/* ISLANDS */
 /* An island's plain text - a {{name}} with nothing in it the highlighter names - takes its
    language's island color where one is set (CodeStudy marks islands data-island). */

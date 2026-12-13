@@ -41,6 +41,11 @@ class BuiltFilesTest(unittest.TestCase):
 			with self.subTest(path=path):
 				self.assertEqual((build.root / path).read_text(), text)
 
+	def test_markup_in_a_php_string_reads_like_the_html_around_php(self):
+		css = build.build_css(build.load())
+		for piece, role in [('punctuation', 'punctuation'), ('tag', 'tag'), ('attribute', 'attribute'), ('value', 'string')]:
+			self.assertIn(f"[data-markup='{piece}'] {{\n\t--code-string-color: var(--island-around-php-{role});\n}}", css)
+
 	def test_every_rule_takes_its_color_from_a_role(self):
 		for rule in build.sublime_rules:
 			if isinstance(rule, tuple):
