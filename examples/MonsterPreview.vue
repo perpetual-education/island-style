@@ -13,7 +13,7 @@
 </script>
 
 <template>
-	<article class='monster-card' :class='{ scary: monster.isScary }'>
+	<article class='monster-preview' :class='{ scary: monster.isScary }'>
 		<h2>{{name}}</h2>
 
 		<p v-if='monster.favoriteColor'>Likes {{monster.favoriteColor}}</p>
@@ -23,7 +23,7 @@
 </template>
 
 <style scoped>
-	.monster-card {
+	.monster-preview {
 		padding: var(--space-large);
 
 		&.scary {

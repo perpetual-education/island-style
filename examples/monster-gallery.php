@@ -15,10 +15,10 @@
 		<title><?=$title?></title>
 
 		<style>
-			.monster-card {
-				--card-space: 1.5rem;
+			.monster-preview {
+				--preview-space: 1.5rem;
 
-				padding: var(--card-space);
+				padding: var(--preview-space);
 				border: 1px solid currentColor;
 
 				&.scary {
@@ -33,23 +33,25 @@
 
 		<ul class='monster-list'>
 			<?php foreach ($monsters as $monster) { ?>
-				<li class='monster-card <?=$monster['isScary'] ? 'scary' : ''?>'>
-					<h2><?=$monster['name']?></h2>
+				<li class='monster'>
+					<article class='monster-preview <?=$monster['isScary'] ? 'scary' : ''?>'>
+						<h2><?=$monster['name']?></h2>
 
-					<p>Likes <?=$monster['color']?></p>
+						<p>Likes <?=$monster['color']?></p>
+					</article>
 				</li>
 			<?php } ?>
 		</ul>
 
 		<script>
-			// One listener on the list, not one on every card
+			// One listener on the list, not one on every monster
 			const list = document.querySelector('.monster-list');
 
 			list.addEventListener('click', function (event) {
-				const card = event.target.closest('.monster-card');
+				const preview = event.target.closest('.monster-preview');
 
-				if (card) {
-					card.classList.toggle('is-open');
+				if (preview) {
+					preview.classList.toggle('is-open');
 				}
 			});
 		</script>

@@ -38,10 +38,12 @@
 
 			// HTML in a template literal: JavaScript sees a string
 			list.innerHTML = `
-				<li class='monster-card'>
-					<h2>${monster.name}</h2>
+				<li class='monster'>
+					<article class='monster-preview'>
+						<h2>${monster.name}</h2>
 
-					<p>Likes ${monster.favoriteColor}</p>
+						<p>Likes ${monster.favoriteColor}</p>
+					</article>
 				</li>
 			`;
 		</script>

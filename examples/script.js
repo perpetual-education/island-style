@@ -10,13 +10,13 @@ function describe(monster) {
 	return `${monster.name} is ${mood} and likes ${monster.favoriteColor}.`;
 }
 
-// One listener on the list, not one on every card
+// One listener on the list, not one on every monster
 const list = document.querySelector('.monster-list');
 
 list.addEventListener('click', function (event) {
-	const card = event.target.closest('.monster-card');
+	const preview = event.target.closest('.monster-preview');
 
-	if (card) {
-		card.classList.toggle('is-open');
+	if (preview) {
+		preview.classList.toggle('is-open');
 	}
 });

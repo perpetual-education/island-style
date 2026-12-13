@@ -1,10 +1,10 @@
-/* One class on the card; the rest is what's inside it */
-.monster-card {
-	--card-space: 1.5rem;
+/* One class on the preview; the rest is what's inside it */
+.monster-preview {
+	--preview-space: 1.5rem;
 
 	display: grid;
-	gap: var(--card-space);
-	padding: var(--card-space);
+	gap: var(--preview-space);
+	padding: var(--preview-space);
 
 	img {
 		width: 100%;

@@ -10,16 +10,16 @@
 		<title><?=$name?></title>
 
 		<style>
-			.monster-card {
-				--card-space: 1.5rem;
+			.monster-preview {
+				--preview-space: 1.5rem;
 
-				padding: var(--card-space);
+				padding: var(--preview-space);
 			}
 		</style>
 	</head>
 
 	<body>
-		<article class='monster-card'>
+		<article class='monster-preview'>
 			<img src='<?=$image?>' alt='' />
 
 			<h2><?=$name?></h2>

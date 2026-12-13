@@ -10,15 +10,15 @@ echo "<h2 class='monster-name'>$name</h2>";
 echo '<p class="likes">Likes ' . $color . '</p>';
 
 // A heredoc: a whole block of markup, with the variables inside
-$card = <<<HTML
-	<article class='monster-card'>
+$preview = <<<HTML
+	<article class='monster-preview'>
 		<h2>{$name}</h2>
 
 		<p>Likes {$color}</p>
 	</article>
 	HTML;
 
-echo $card;
+echo $preview;
 
 // printf: the markup with blanks, then what goes in them
 printf(

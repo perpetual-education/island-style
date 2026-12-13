@@ -1,5 +1,5 @@
 <?php
-	// One page, four files: the data, a partial for each card, the styles, the script
+	// One page, four files: the data, a partial for each monster, the styles, the script
 	$title = 'Monster Gallery';
 	$monsters = json_decode(file_get_contents('monsters.json'), true);
 ?>
@@ -18,8 +18,8 @@
 
 		<ul class='monster-list'>
 			<?php foreach ($monsters as $monster) { ?>
-				<li>
-					<?php include('card.php'); ?>
+				<li class='monster'>
+					<?php include('preview.php'); ?>
 				</li>
 			<?php } ?>
 		</ul>

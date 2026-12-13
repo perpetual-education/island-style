@@ -5,10 +5,10 @@
 		<title>Monster Gallery</title>
 
 		<style>
-			.monster-card {
-				--card-space: 1.5rem;
+			.monster-preview {
+				--preview-space: 1.5rem;
 
-				padding: var(--card-space);
+				padding: var(--preview-space);
 				border: 1px solid currentColor;
 
 				&:hover {
@@ -19,9 +19,9 @@
 	</head>
 
 	<body>
-		<!-- One card, copied for each monster -->
-		<template id='monster-card'>
-			<article class='monster-card'>
+		<!-- One preview, copied for each monster -->
+		<template id='monster-preview'>
+			<article class='monster-preview'>
 				<h2></h2>
 			</article>
 		</template>
@@ -33,7 +33,7 @@
 			const list = document.querySelector('.monster-list');
 
 			monsters.forEach(function (name) {
-				list.insertAdjacentHTML('beforeend', `<li>${name}</li>`);
+				list.insertAdjacentHTML('beforeend', `<li class='monster'>${name}</li>`);
 			});
 		</script>
 	</body>
