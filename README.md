@@ -16,9 +16,9 @@ We use these colors on the code examples at Perpetual Education, in programs lik
 
 ## What people are saying
 
-> "Congrats, you just invented something that already existed in PHPStorm for decades."
+> "I had to ask AI to tell me what is this hell of a brag about. So it's different color schemes for different languages. Congrats, you just invented something that already existed in PHPStorm for decades."
 
-[- colshrapnel, r/PHP](https://www.reddit.com/r/PHP/comments/1yoya2a/comment/19udkzbar6dwj/?context=1)
+[- colshrapnel, r/PHP](https://www.reddit.com/r/PHP/comments/1yoya2a/comment/19udkzbar6dwj/?context=1) Top 1% PHP commenter
 
 ## What it supports
 
