@@ -18,7 +18,7 @@ We use these colors on the code examples at Perpetual Education, in programs lik
 
 > "Congrats, you just invented something that already existed in PHPStorm for decades."
 
-[- colshrapnel, r/PHP](https://www.reddit.com/r/PHP/s/dnWxQWPvx8)
+[- colshrapnel, r/PHP](https://www.reddit.com/r/PHP/comments/1yoya2a/comment/19udkzbar6dwj/?context=1)
 
 ## What it supports
 
