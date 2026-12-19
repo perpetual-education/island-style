@@ -14,6 +14,12 @@ We've made some opinionated choices to break a file into its pieces. A block of 
 
 We use these colors on the code examples at Perpetual Education, in programs like [Design for *The* Web](https://perpetual.education/dftw/). Some students said it would be fun to have them in their text editor too, so here's our attempt at that.
 
+## What people are saying
+
+> "Congrats, you just invented something that already existed in PHPStorm for decades."
+
+[- colshrapnel, r/PHP](https://www.reddit.com/r/PHP/comments/1yoya2a/syntax_highlighting_php_in_html_or_html_in_php_or/)
+
 ## What it supports
 
 In the order we learn them:
