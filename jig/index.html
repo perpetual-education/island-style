@@ -155,7 +155,7 @@
 			}
 
 			.file {
-				background: var(--ground);
+				background: oklch(var(--ground-l) var(--ground-c) var(--ground-h));
 				border-radius: 6px;
 				overflow: hidden;
 			}
@@ -245,6 +245,12 @@
 
 				<div id='families'></div>
 
+				<h2>Background</h2>
+
+				<p>The top number: everything sits on it. Lighter (a slate gray, say) leaves the steps less room above it.</p>
+
+				<div id='ground'></div>
+
 				<h2>The shared ramp</h2>
 
 				<p>Two numbers make the five steps: the center (step 3) and the interval between steps - how big a jump has to be to mean something. The same for every language.</p>
@@ -333,6 +339,8 @@
 				chroma: 1,
 				quiet: { l: 0.66 },
 				imports: { l: 0.85, c: 0.02, h: 250 },
+				// Today's ground, #0e0a12, in OKLCH
+				ground: { l: 0.15, c: 0.015, h: 310 },
 				commentsFollowLanguage: true,
 				comment: { l: 0.55, c: 0.03, h: 300 },
 			};
@@ -591,6 +599,9 @@
 				root.style.setProperty('--import-l', state.imports.l);
 				root.style.setProperty('--import-c', state.imports.c);
 				root.style.setProperty('--import-h', state.imports.h);
+				root.style.setProperty('--ground-l', state.ground.l);
+				root.style.setProperty('--ground-c', state.ground.c);
+				root.style.setProperty('--ground-h', state.ground.h);
 				document.querySelector('.files').classList.toggle('comments-follow-language', state.commentsFollowLanguage);
 
 				showDistances();
@@ -607,7 +618,12 @@
 			}
 
 			function showDistances() {
-				const lines = ['Neighboring steps:'];
+				const lines = [
+					`Darkest step above the ground: ${(state.steps[4] - state.ground.l).toFixed(2)}`,
+					'  (lightness apart; keep it well clear for text to read)',
+					'',
+					'Neighboring steps:',
+				];
 
 				for (let i = 0; i < 4; i++) {
 					const a = toLab(state.steps[i], state.chromas[i] * state.chroma, 0);
@@ -675,6 +691,12 @@
 						</div>
 					</div>`;
 				}).join('');
+
+				document.getElementById('ground').innerHTML = [
+					slider('Lightness', 'ground.l', 0.05, 0.4, 0.005),
+					slider('Hue', 'ground.h', 0, 360, 1),
+					slider('Tint', 'ground.c', 0, 0.06, 0.002),
+				].join('');
 
 				document.getElementById('steps').innerHTML = [
 					slider('Center', 'center', 0.55, 0.85, 0.005),
