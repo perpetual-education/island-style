@@ -75,28 +75,32 @@ A sketch of the web version, with PHP as the example. Three parts: the shape eve
 	language's hue. An island sets its own hue, matches this again, and gets its own.
 */
 [data-language] {
-	--code-step-1-l: calc(var(--code-center) + var(--code-center-shift, 0) + 2 * var(--code-interval));
-	--code-step-2-l: calc(var(--code-center) + var(--code-center-shift, 0) + var(--code-interval));
-	--code-step-3-l: calc(var(--code-center) + var(--code-center-shift, 0));
-	--code-step-4-l: calc(var(--code-center) + var(--code-center-shift, 0) - var(--code-interval));
-	--code-step-5-l: calc(var(--code-center) + var(--code-center-shift, 0) - 2 * var(--code-interval));
+	/* Each step's lightness: the center, a step's worth of interval up or down */
+	--code-step-1-lightness: calc(var(--code-center) + var(--code-center-shift, 0) + 2 * var(--code-interval));
+	--code-step-2-lightness: calc(var(--code-center) + var(--code-center-shift, 0) + var(--code-interval));
+	--code-step-3-lightness: calc(var(--code-center) + var(--code-center-shift, 0));
+	--code-step-4-lightness: calc(var(--code-center) + var(--code-center-shift, 0) - var(--code-interval));
+	--code-step-5-lightness: calc(var(--code-center) + var(--code-center-shift, 0) - 2 * var(--code-interval));
 
-	--code-step-1-c: calc(0.07 * var(--code-chroma));
-	--code-step-2-c: calc(0.12 * var(--code-chroma));
-	--code-step-3-c: calc(0.16 * var(--code-chroma));
-	--code-step-4-c: calc(0.17 * var(--code-chroma));
-	--code-step-5-c: calc(0.17 * var(--code-chroma));
+	/* Each step's chroma: lighter steps a little softer */
+	--code-step-1-chroma: calc(0.07 * var(--code-chroma));
+	--code-step-2-chroma: calc(0.12 * var(--code-chroma));
+	--code-step-3-chroma: calc(0.16 * var(--code-chroma));
+	--code-step-4-chroma: calc(0.17 * var(--code-chroma));
+	--code-step-5-chroma: calc(0.17 * var(--code-chroma));
 
-	--code-main-1: oklch(var(--code-step-1-l) var(--code-step-1-c) var(--code-hue));
-	--code-main-2: oklch(var(--code-step-2-l) var(--code-step-2-c) var(--code-hue));
-	--code-main-3: oklch(var(--code-step-3-l) var(--code-step-3-c) var(--code-hue));
-	--code-main-4: oklch(var(--code-step-4-l) var(--code-step-4-c) var(--code-hue));
-	--code-main-5: oklch(var(--code-step-5-l) var(--code-step-5-c) var(--code-hue));
+	/* Each step as a color, in the language's own hue */
+	--code-step-1: oklch(var(--code-step-1-lightness) var(--code-step-1-chroma) var(--code-hue));
+	--code-step-2: oklch(var(--code-step-2-lightness) var(--code-step-2-chroma) var(--code-hue));
+	--code-step-3: oklch(var(--code-step-3-lightness) var(--code-step-3-chroma) var(--code-hue));
+	--code-step-4: oklch(var(--code-step-4-lightness) var(--code-step-4-chroma) var(--code-hue));
+	--code-step-5: oklch(var(--code-step-5-lightness) var(--code-step-5-chroma) var(--code-hue));
 
-	--code-secondary-1: oklch(var(--code-step-1-l) var(--code-step-1-c) var(--code-hue-secondary));
-	--code-secondary-2: oklch(var(--code-step-2-l) var(--code-step-2-c) var(--code-hue-secondary));
-	--code-secondary-3: oklch(var(--code-step-3-l) var(--code-step-3-c) var(--code-hue-secondary));
-	--code-secondary-5: oklch(var(--code-step-5-l) var(--code-step-5-c) var(--code-hue-secondary));
+	/* The same steps in the secondary hue (for PHP, the HTML around it) */
+	--code-step-1-secondary: oklch(var(--code-step-1-lightness) var(--code-step-1-chroma) var(--code-hue-secondary));
+	--code-step-2-secondary: oklch(var(--code-step-2-lightness) var(--code-step-2-chroma) var(--code-hue-secondary));
+	--code-step-3-secondary: oklch(var(--code-step-3-lightness) var(--code-step-3-chroma) var(--code-hue-secondary));
+	--code-step-5-secondary: oklch(var(--code-step-5-lightness) var(--code-step-5-chroma) var(--code-hue-secondary));
 
 	--code-comment: oklch(0.55 0.03 var(--code-hue));
 }
@@ -117,30 +121,30 @@ A sketch of the web version, with PHP as the example. Three parts: the shape eve
 /* What you read most: the most contrast */
 [data-language] .token.string,
 [data-language] .token.number {
-	color: var(--code-main-1);
+	color: var(--code-step-1);
 }
 
 /* The names you made */
 [data-language] .token.variable,
 [data-language] .token.function,
 [data-language] .token.property {
-	color: var(--code-main-2);
+	color: var(--code-step-2);
 }
 
 /* The language's own words: foreach, function, return */
 [data-language] .token.keyword {
-	color: var(--code-main-3);
+	color: var(--code-step-3);
 }
 
 /* = => -> and <?php ?> */
 [data-language] .token.operator,
 [data-language] .token.tag {
-	color: var(--code-main-4);
+	color: var(--code-step-4);
 }
 
 /* Brackets and separators, quietest */
 [data-language] .token.punctuation {
-	color: var(--code-main-5);
+	color: var(--code-step-5);
 }
 
 [data-language] .token.comment {
@@ -150,19 +154,19 @@ A sketch of the web version, with PHP as the example. Three parts: the shape eve
 
 /* The HTML around PHP: the same roles on the secondary hue */
 [data-island='html'] .token.tag {
-	color: var(--code-secondary-3);
+	color: var(--code-step-3-secondary);
 }
 
 [data-island='html'] .token.attribute {
-	color: var(--code-secondary-2);
+	color: var(--code-step-2-secondary);
 }
 
 [data-island='html'] .token.string {
-	color: var(--code-secondary-1);
+	color: var(--code-step-1-secondary);
 }
 
 [data-island='html'] .token.punctuation {
-	color: var(--code-secondary-5);
+	color: var(--code-step-5-secondary);
 }
 ```
 
