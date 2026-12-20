@@ -291,6 +291,8 @@
 
 			// A file written with marks: «family.part step text», part m (main) or s (secondary).
 			// Anything outside the marks is plain ink; «q text» is quiet, «c text» a comment.
+			// Inside a <script>, a closing script tag or an HTML comment in a string would end
+			// or confuse the block, so the samples write them as <\/script> and <\!--.
 			const FILES = {
 				'vue-file': `«q <script setup>»
 	«q import { computed } from 'vue';»
@@ -304,7 +306,7 @@
 	«js.m3 const» «js.m1 name» «js.m4 =» «js.s2 computed»«js.m4 (»«js.m3 function» «js.m4 () {»
 		«js.m3 return» «js.m1 props»«js.m4 .»«js.m2 monster»«js.m4 .»«js.m2 name» «js.m4 ??» «js.m1 'Unknown Monster'»«js.m4 ;»
 	«js.m4 });»
-«q </script>»
+«q <\/script>»
 
 «q <template>»
 	«vue.s3 <article» «vue.s2 class»«vue.s4 =»«vue.s1 'monster-preview'» «vue.m2 :class»«vue.m4 =»«vue.m4 '{» «vue.m1 scary»«vue.m4 :» «vue.m1 monster.isScary» «vue.m4 }'»«vue.s3 >»
@@ -358,12 +360,12 @@
 	«js.m1 list»«js.m4 .»«js.m2 addEventListener»«js.m4 (»«js.m1 'click'»«js.m4 ,» «js.s2 debounce»«js.m4 (»«js.m3 function» «js.m4 (»«js.m1 event»«js.m4 ) {»
 		«js.m1 event»«js.m4 .»«js.m2 target»«js.m4 .»«js.m2 classList»«js.m4 .»«js.m2 toggle»«js.m4 (»«js.m1 'is-open'»«js.m4 );»
 	«js.m4 }));»
-«q </script>»`,
+«q <\/script>»`,
 
 				'html-file': `«html.m4 <!doctype html>»
 
 «html.m3 <article» «html.m2 class»«html.m4 =»«html.m1 'monster-preview'»«html.m3 >»
-	«c <!-- Plain HTML, no host language around it -->»
+	«c <\!-- Plain HTML, no host language around it --\>»
 	«html.m3 <h2>»Grumble«html.m3 </h2>»
 
 	«html.m3 <p>»Likes green«html.m3 </p>»
