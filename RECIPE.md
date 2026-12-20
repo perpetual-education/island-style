@@ -50,6 +50,76 @@ Most people need to get to work, not think about colors. So the choices open one
 
 The flavors we ship are few, and they're our decisions. Anything wilder is for people to make with the same recipe and share.
 
+## An entire language, as CSS
+
+A sketch of the web version, with PHP as the example. Three parts: the shape every language shares, the one rule that makes a language, and the role table, also shared.
+
+```css
+/* 1. The shape: the same for every language. A person's override changes these. */
+:root {
+	--center: 0.77;
+	--interval: 0.08;
+	--chroma: 1;
+}
+
+/* Worked out where the language is set, because a custom property's var() is resolved
+   on the element that declares it: declared up on :root, it would never see the
+   language's hue. An island sets its own hue, matches this again, and gets its own. */
+[data-language] {
+	--step-1-l: calc(var(--center) + var(--center-shift, 0) + 2 * var(--interval));
+	--step-2-l: calc(var(--center) + var(--center-shift, 0) + var(--interval));
+	--step-3-l: calc(var(--center) + var(--center-shift, 0));
+	--step-4-l: calc(var(--center) + var(--center-shift, 0) - var(--interval));
+	--step-5-l: calc(var(--center) + var(--center-shift, 0) - 2 * var(--interval));
+
+	--step-1-c: calc(0.07 * var(--chroma));
+	--step-2-c: calc(0.12 * var(--chroma));
+	--step-3-c: calc(0.16 * var(--chroma));
+	--step-4-c: calc(0.17 * var(--chroma));
+	--step-5-c: calc(0.17 * var(--chroma));
+
+	--main-1: oklch(var(--step-1-l) var(--step-1-c) var(--hue));
+	--main-2: oklch(var(--step-2-l) var(--step-2-c) var(--hue));
+	--main-3: oklch(var(--step-3-l) var(--step-3-c) var(--hue));
+	--main-4: oklch(var(--step-4-l) var(--step-4-c) var(--hue));
+	--main-5: oklch(var(--step-5-l) var(--step-5-c) var(--hue));
+
+	--secondary-1: oklch(var(--step-1-l) var(--step-1-c) var(--hue-secondary));
+	--secondary-2: oklch(var(--step-2-l) var(--step-2-c) var(--hue-secondary));
+	--secondary-3: oklch(var(--step-3-l) var(--step-3-c) var(--hue-secondary));
+	--secondary-5: oklch(var(--step-5-l) var(--step-5-c) var(--hue-secondary));
+
+	--comment: oklch(0.55 0.03 var(--hue));
+}
+
+/* 2. A language is two hues (and, rarely, a nudge to its center). That's all of PHP. */
+[data-language='php'] {
+	--hue: 305;           /* purple: PHP's own code */
+	--hue-secondary: 232; /* sky: the HTML around it - the host sets the mindset */
+}
+
+/* 3. The role table: which step each kind of token sits on. Shared by every language,
+   so CSS's keywords and PHP's keywords sit on the same step, each in its own hue. */
+.string,
+.number      { color: var(--main-1); }  /* what you read most: the most contrast */
+.variable,
+.function,
+.property    { color: var(--main-2); }  /* the names you made */
+.keyword     { color: var(--main-3); }  /* the language's own words: foreach, function, return */
+.operator,
+.tag         { color: var(--main-4); }  /* = => ->, and <?php ?> */
+.punctuation { color: var(--main-5); }  /* brackets and separators, quietest */
+.comment     { color: var(--comment); font-style: italic; }
+
+/* The HTML around PHP: the same roles on the secondary hue */
+.around .tag         { color: var(--secondary-3); }
+.around .attribute   { color: var(--secondary-2); }
+.around .string      { color: var(--secondary-1); }
+.around .punctuation { color: var(--secondary-5); }
+```
+
+So Vue is `[data-language='vue'] { --hue: 152; --hue-secondary: 181; }` and nothing else, and a student who wants their PHP orange changes one number.
+
 ## Saving someone's choices
 
 Defaults, then a small file holding only what a person changed, merged over the defaults key by key, the way editor settings work. One shape everywhere: the recipe.
