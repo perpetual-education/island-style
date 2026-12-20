@@ -55,70 +55,118 @@ The flavors we ship are few, and they're our decisions. Anything wilder is for p
 A sketch of the web version, with PHP as the example. Three parts: the shape every language shares, the one rule that makes a language, and the role table, also shared.
 
 ```css
+/*
+	Every name is prefixed --code-, the same family CodeStudy already uses, so nothing
+	here can collide with a site's own --chroma or --center. The role classes are
+	Prism's (.token.keyword), and they only apply inside a code block that names its
+	language.
+*/
+
 /* 1. The shape: the same for every language. A person's override changes these. */
 :root {
-	--center: 0.77;
-	--interval: 0.08;
-	--chroma: 1;
+	--code-center: 0.77;
+	--code-interval: 0.08;
+	--code-chroma: 1;
 }
 
-/* Worked out where the language is set, because a custom property's var() is resolved
-   on the element that declares it: declared up on :root, it would never see the
-   language's hue. An island sets its own hue, matches this again, and gets its own. */
+/*
+	Worked out where the language is set, because a custom property's var() is resolved
+	on the element that declares it: declared up on :root, it would never see the
+	language's hue. An island sets its own hue, matches this again, and gets its own.
+*/
 [data-language] {
-	--step-1-l: calc(var(--center) + var(--center-shift, 0) + 2 * var(--interval));
-	--step-2-l: calc(var(--center) + var(--center-shift, 0) + var(--interval));
-	--step-3-l: calc(var(--center) + var(--center-shift, 0));
-	--step-4-l: calc(var(--center) + var(--center-shift, 0) - var(--interval));
-	--step-5-l: calc(var(--center) + var(--center-shift, 0) - 2 * var(--interval));
+	--code-step-1-l: calc(var(--code-center) + var(--code-center-shift, 0) + 2 * var(--code-interval));
+	--code-step-2-l: calc(var(--code-center) + var(--code-center-shift, 0) + var(--code-interval));
+	--code-step-3-l: calc(var(--code-center) + var(--code-center-shift, 0));
+	--code-step-4-l: calc(var(--code-center) + var(--code-center-shift, 0) - var(--code-interval));
+	--code-step-5-l: calc(var(--code-center) + var(--code-center-shift, 0) - 2 * var(--code-interval));
 
-	--step-1-c: calc(0.07 * var(--chroma));
-	--step-2-c: calc(0.12 * var(--chroma));
-	--step-3-c: calc(0.16 * var(--chroma));
-	--step-4-c: calc(0.17 * var(--chroma));
-	--step-5-c: calc(0.17 * var(--chroma));
+	--code-step-1-c: calc(0.07 * var(--code-chroma));
+	--code-step-2-c: calc(0.12 * var(--code-chroma));
+	--code-step-3-c: calc(0.16 * var(--code-chroma));
+	--code-step-4-c: calc(0.17 * var(--code-chroma));
+	--code-step-5-c: calc(0.17 * var(--code-chroma));
 
-	--main-1: oklch(var(--step-1-l) var(--step-1-c) var(--hue));
-	--main-2: oklch(var(--step-2-l) var(--step-2-c) var(--hue));
-	--main-3: oklch(var(--step-3-l) var(--step-3-c) var(--hue));
-	--main-4: oklch(var(--step-4-l) var(--step-4-c) var(--hue));
-	--main-5: oklch(var(--step-5-l) var(--step-5-c) var(--hue));
+	--code-main-1: oklch(var(--code-step-1-l) var(--code-step-1-c) var(--code-hue));
+	--code-main-2: oklch(var(--code-step-2-l) var(--code-step-2-c) var(--code-hue));
+	--code-main-3: oklch(var(--code-step-3-l) var(--code-step-3-c) var(--code-hue));
+	--code-main-4: oklch(var(--code-step-4-l) var(--code-step-4-c) var(--code-hue));
+	--code-main-5: oklch(var(--code-step-5-l) var(--code-step-5-c) var(--code-hue));
 
-	--secondary-1: oklch(var(--step-1-l) var(--step-1-c) var(--hue-secondary));
-	--secondary-2: oklch(var(--step-2-l) var(--step-2-c) var(--hue-secondary));
-	--secondary-3: oklch(var(--step-3-l) var(--step-3-c) var(--hue-secondary));
-	--secondary-5: oklch(var(--step-5-l) var(--step-5-c) var(--hue-secondary));
+	--code-secondary-1: oklch(var(--code-step-1-l) var(--code-step-1-c) var(--code-hue-secondary));
+	--code-secondary-2: oklch(var(--code-step-2-l) var(--code-step-2-c) var(--code-hue-secondary));
+	--code-secondary-3: oklch(var(--code-step-3-l) var(--code-step-3-c) var(--code-hue-secondary));
+	--code-secondary-5: oklch(var(--code-step-5-l) var(--code-step-5-c) var(--code-hue-secondary));
 
-	--comment: oklch(0.55 0.03 var(--hue));
+	--code-comment: oklch(0.55 0.03 var(--code-hue));
 }
 
 /* 2. A language is two hues (and, rarely, a nudge to its center). That's all of PHP. */
 [data-language='php'] {
-	--hue: 305;           /* purple: PHP's own code */
-	--hue-secondary: 232; /* sky: the HTML around it - the host sets the mindset */
+	/* Purple: PHP's own code */
+	--code-hue: 305;
+	/* Sky: the HTML around it - the host sets the mindset */
+	--code-hue-secondary: 232;
 }
 
-/* 3. The role table: which step each kind of token sits on. Shared by every language,
-   so CSS's keywords and PHP's keywords sit on the same step, each in its own hue. */
-.string,
-.number      { color: var(--main-1); }  /* what you read most: the most contrast */
-.variable,
-.function,
-.property    { color: var(--main-2); }  /* the names you made */
-.keyword     { color: var(--main-3); }  /* the language's own words: foreach, function, return */
-.operator,
-.tag         { color: var(--main-4); }  /* = => ->, and <?php ?> */
-.punctuation { color: var(--main-5); }  /* brackets and separators, quietest */
-.comment     { color: var(--comment); font-style: italic; }
+/*
+	3. The role table: which step each kind of token sits on. Shared by every language,
+	so CSS's keywords and PHP's keywords sit on the same step, each in its own hue.
+*/
+
+/* What you read most: the most contrast */
+[data-language] .token.string,
+[data-language] .token.number {
+	color: var(--code-main-1);
+}
+
+/* The names you made */
+[data-language] .token.variable,
+[data-language] .token.function,
+[data-language] .token.property {
+	color: var(--code-main-2);
+}
+
+/* The language's own words: foreach, function, return */
+[data-language] .token.keyword {
+	color: var(--code-main-3);
+}
+
+/* = => -> and <?php ?> */
+[data-language] .token.operator,
+[data-language] .token.tag {
+	color: var(--code-main-4);
+}
+
+/* Brackets and separators, quietest */
+[data-language] .token.punctuation {
+	color: var(--code-main-5);
+}
+
+[data-language] .token.comment {
+	color: var(--code-comment);
+	font-style: italic;
+}
 
 /* The HTML around PHP: the same roles on the secondary hue */
-.around .tag         { color: var(--secondary-3); }
-.around .attribute   { color: var(--secondary-2); }
-.around .string      { color: var(--secondary-1); }
-.around .punctuation { color: var(--secondary-5); }
+[data-island='html'] .token.tag {
+	color: var(--code-secondary-3);
+}
+
+[data-island='html'] .token.attribute {
+	color: var(--code-secondary-2);
+}
+
+[data-island='html'] .token.string {
+	color: var(--code-secondary-1);
+}
+
+[data-island='html'] .token.punctuation {
+	color: var(--code-secondary-5);
+}
 ```
 
-So Vue is `[data-language='vue'] { --hue: 152; --hue-secondary: 181; }` and nothing else, and a student who wants their PHP orange changes one number.
+So Vue is `[data-language='vue'] { --code-hue: 152; --code-hue-secondary: 181; }` and nothing else, and a student who wants their PHP orange changes one number.
 
 ## Saving someone's choices
 
