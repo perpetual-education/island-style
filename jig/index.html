@@ -321,6 +321,7 @@
 				'vue-file': `«q <script setup>»
 	«i import { computed } from 'vue';»
 
+	«c.js // The monster to show, handed down from the list»
 	«js.m3 const» «js.m1 props» «js.m4 =» «js.s2 defineProps»«js.m4 ({»
 		«js.m2 monster»«js.m4 :» «js.m3 Object»«js.m4 ,»
 	«js.m4 });»
@@ -333,6 +334,7 @@
 «q <\/script>»
 
 «q <template>»
+	«c.vue.s <\!-- One card per monster --\>»
 	«vue.s3 <article» «vue.s2 class»«vue.s4 =»«vue.s1 'monster-preview'» «vue.m2 :class»«vue.m4 =»«vue.m4 '{» «vue.m1 scary»«vue.m4 :» «vue.m1 monster.isScary» «vue.m4 }'»«vue.s3 >»
 		«vue.s3 <h2>»«vue.m4 {{»«vue.m1 name»«vue.m4 }}»«vue.s3 </h2>»
 
@@ -344,6 +346,7 @@
 
 «q <style scoped>»
 	«css.m2 .monster-preview» «css.m4 {»
+		«c.css /* Room inside the card */»
 		«css.m3 padding»«css.m4 :» «css.m4 var(»«css.s2 --space-large»«css.m4 );»
 
 		«css.m2 &.scary» «css.m4 {»
@@ -361,6 +364,7 @@
 	«php.m4 ];»
 «php.m4 ?>»
 
+«c.php.s <\!-- Every monster, one item each --\>»
 «php.s3 <ul» «php.s2 class»«php.s4 =»«php.s1 'monster-list'»«php.s3 >»
 	«php.m4 <?php» «php.m3 foreach» «php.m4 (»«php.m2 $monsters» «php.m3 as» «php.m2 $monster»«php.m4 ) { ?>»
 		«php.s3 <li» «php.s2 class»«php.s4 =»«php.s1 'monster»«php.m4 <?=»«php.m2 $monster»«php.m4 [»«php.m1 'isScary'»«php.m4 ] ?»«php.m1 ' scary'» «php.m4 :» «php.m1 ''»«php.m4 ?>»«php.s1 '»«php.s3 >»
@@ -371,6 +375,7 @@
 
 «q <style>»
 	«css.m2 .monster-list» «css.m4 {»
+		«c.css /* Space between the monsters */»
 		«css.s2 --gap»«css.m4 :» «css.m1 1rem»«css.m4 ;»
 		«css.m3 display»«css.m4 :» «css.m1 grid»«css.m4 ;»
 		«css.m3 gap»«css.m4 :» «css.m4 var(»«css.s2 --gap»«css.m4 );»
@@ -423,8 +428,9 @@
 
 					// «c.php text»: a comment, knowing its language, so it can take that hue
 					if (code === 'c' || code.startsWith('c.')) {
-						const language = code.split('.')[1];
-						const hue = language ? ` style='--language-hue: var(--${language}-main)'` : '';
+						// «c.php» takes PHP's main hue, «c.php.s» its secondary (an HTML comment in PHP's HTML)
+						const [, language, part] = code.split('.');
+						const hue = language ? ` style='--language-hue: var(--${language}-${part === 's' ? 'sub' : 'main'})'` : '';
 
 						return `<span class='c'${hue}>${escape(text)}</span>`;
 					}
