@@ -251,6 +251,9 @@
 
 				<div id='ground'></div>
 
+				<button id='light' type='button'>Light background</button>
+				<button id='dark' type='button'>Dark background</button>
+
 				<h2>The shared ramp</h2>
 
 				<p>Two numbers make the five steps: the center (step 3) and the interval between steps - how big a jump has to be to mean something. The same for every language.</p>
@@ -341,6 +344,8 @@
 				imports: { l: 0.85, c: 0.02, h: 250 },
 				// Today's ground, #0e0a12, in OKLCH
 				ground: { l: 0.15, c: 0.015, h: 310 },
+				direction: 1,
+				ink: '#e8e4ec',
 				commentsFollowLanguage: true,
 				comment: { l: 0.55, c: 0.03, h: 300 },
 			};
@@ -565,7 +570,9 @@
 
 				// The five steps come from two numbers: the center, and the interval between steps
 				state.steps = [2, 1, 0, -1, -2].map(function (place) {
-					return Number((state.center + place * state.interval).toFixed(3));
+					// On a dark ground step 1 is the lightest; on a light ground the scale flips, so
+					// step 1 (what you read most) is the darkest, still the most contrast
+					return Number((state.center + place * state.interval * state.direction).toFixed(3));
 				});
 				document.getElementById('step-values').textContent = 'Steps: ' + state.steps.map(function (lightness) {
 					return lightness.toFixed(2);
@@ -602,6 +609,7 @@
 				root.style.setProperty('--ground-l', state.ground.l);
 				root.style.setProperty('--ground-c', state.ground.c);
 				root.style.setProperty('--ground-h', state.ground.h);
+				root.style.setProperty('--ink', state.ink);
 				document.querySelector('.files').classList.toggle('comments-follow-language', state.commentsFollowLanguage);
 
 				showDistances();
@@ -619,7 +627,7 @@
 
 			function showDistances() {
 				const lines = [
-					`Darkest step above the ground: ${(state.steps[4] - state.ground.l).toFixed(2)}`,
+					`Nearest step to the ground: ${Math.min(...state.steps.map(step => Math.abs(step - state.ground.l))).toFixed(2)} apart`,
 					'  (lightness apart; keep it well clear for text to read)',
 					'',
 					'Neighboring steps:',
@@ -754,6 +762,38 @@
 
 			document.getElementById('copy').addEventListener('click', function () {
 				navigator.clipboard.writeText(JSON.stringify(state, null, '\t'));
+			});
+
+			// Light: the same hues, only the numbers changed - a light ground, a darker center,
+			// the scale flipped, and the quiet parts moved to sit below the code, not above it
+			document.getElementById('light').addEventListener('click', function () {
+				Object.assign(state, {
+					ground: { l: 0.97, c: 0.006, h: 300 },
+					center: 0.5,
+					interval: 0.055,
+					direction: -1,
+					ink: '#1d1a22',
+					quiet: { l: 0.6 },
+					comment: { l: 0.62, c: 0.04, h: 300 },
+					imports: { l: 0.45, c: 0.02, h: 250 },
+				});
+				build();
+			});
+
+			document.getElementById('dark').addEventListener('click', function () {
+				const start = JSON.parse(JSON.stringify(START));
+
+				Object.assign(state, {
+					ground: start.ground,
+					center: start.center,
+					interval: start.interval,
+					direction: start.direction,
+					ink: start.ink,
+					quiet: start.quiet,
+					comment: start.comment,
+					imports: start.imports,
+				});
+				build();
 			});
 
 			document.getElementById('reset').addEventListener('click', function () {
