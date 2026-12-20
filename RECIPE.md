@@ -44,8 +44,8 @@ Most people just want to get to work. So the choices open one at a time:
 
 0. Nothing: the default, or one of a few flavors (dark, a grayer one, light).
 1. The languages you work in, so your examples show just those.
-2. A language's hue: the ten numbers. And one number for strength, chroma, for everyone whose screen or eyes want it calmer (Derek: "I wonder if they should have like a chroma number they can add for themselves"); useful from about 0.5 to 1, since above 1 the colors are already at the screen's edge. Live on the web; in Sublime, a few ready-made strengths or a scheme the configurator writes.
-3. The next box: center and interval, chroma, comments, imports, background.
+2. A language's hue: the ten numbers.
+3. The next box: center and interval, chroma, comments, imports, background. Chroma here is an optional override for someone whose screen or eyes want it calmer (Derek: "It should just be an optional additional override if they really want it"); useful from about 0.5 to 1, since above 1 the colors are already at the screen's edge.
 4. Anything past that, down to a color for a single token (Derek: "If people really wanted to do per token, we could still offer them that access as an override as well"). Hooking every token to its language's one hue is the default and the big win; per-token colors are the last box to open.
 
 The flavors we ship are few, and they're our decisions. Anything wilder is for people to make with the same recipe and share.
