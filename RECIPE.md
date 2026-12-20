@@ -186,6 +186,14 @@ Defaults, then a small file holding only what a person changed, merged over the 
 
 Sublime on a Mac reads a scheme's hex colors as Display P3, the screen's wider color space, not as sRGB the way the web does, so sRGB numbers come out brighter and more saturated there than in a browser (measured: the scheme's #e0baff showed as #e8b8ff). The Recipe scheme is worked out in P3 for that reason, so it matches the jig as Chrome draws it on the same screen. The classic scheme's Tailwind colors are written as sRGB, so they show a little hotter in Sublime than on the web. JSON and SQL keep their classic colors, and comments are one color for now (the jig's tint by language needs rules per language).
 
+## What we know about Sublime (researched 2026-12-20)
+
+- **Color space.** Sublime doesn't manage color: it hands a scheme's numbers to the screen as they are (ColorHelper's docs, facelessuser.github.io/ColorHelper/usage; Sublime's own docs say nothing). So the same scheme reads as P3 on a Mac's P3 screen and as sRGB on an sRGB monitor, and no setting or scheme key changes that. A scheme picks one target. The usual one is sRGB, accepting extra saturation on P3 Macs.
+- **A settings file beside a scheme isn't the norm.** Scheme packages (Catppuccin, Monokai Pro, Ayu, Material) ship the scheme, and a theme if they have one, and put recommended settings in the README. A package can ship defaults for one language's files (`Packages/<Package>/<Syntax>.sublime-settings`); the user's own always win (sublimetext.com/docs/settings.html).
+- **Overrides.** A same-named scheme in Packages/User merges over the original: variables and globals by name, rules added after (sublimetext.com/docs/color_schemes.html). The original has to live somewhere else, so the scheme installs as its own package, not in Packages/User.
+- **Language-server error marks** (the LSP package's source): errors `region.redish markup.error.lsp`, warnings `region.yellowish markup.warning.lsp`, info `region.bluish markup.info.lsp`; a scheme can color them with rules. The gutter icons are PNG files. How the popup is styled depends on the LSP version.
+- **Package Control.** One package per repository, its files at the top, tagged versions, then a pull request to the channel (packagecontrol.io/docs/submitting_a_package). Since this repo also holds the jig, the examples and the builders, the Sublime package would be its own small repository, built from this one, as Catppuccin does.
+
 ## What locking it in would take
 
 1. `colors.json` holds the recipe (hues, center, interval, chroma, the token-to-step table, the quiet parts) instead of a shade per token.
