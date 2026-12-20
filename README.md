@@ -81,6 +81,7 @@ That rewrites the Sublime scheme, the Zed extension and [`css/island-style.css`]
 - In plain HTML files Sublime has no name for `<template>`, so it keeps the HTML color instead of going quiet like `<style>` and `<script>`.
 - Vue files need a Vue syntax package.
 - While you type, a word is plain text until it becomes code: `title` typed between two tags is plain, and only after Tab expands it is it a `<title>` tag. That's expected, not a missed color.
+- An unclosed `<?php` turns the rest of the file purple: to PHP, everything after it is PHP until a `?>`. That's true, not a glitch, and it shows the island isn't closed yet; typing `?>` puts everything back.
 - In a `.php` file, HTML wears PHP's HTML color (sky) even before there's any PHP in it, because the file is PHP's. The same tags in an `.html` file are HTML's own orange.
 
 ## Versions

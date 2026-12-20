@@ -74,4 +74,5 @@ Defaults, then a small file holding only what a person changed, merged over the 
 - How imports look across languages (CSS `@import`, PHP `require` and `use`, JavaScript `import`): one group for now.
 - Laravel: a framework color, a PHP color and a template color would be three where the recipe allows two.
 - A table of which token roles each highlighter (Prism, CodeMirror, Sublime) can actually tell apart, so no role gets a color nothing can mark.
+- Error marks from a language server (Intelephense, in Sublime's LSP package): the squiggle and the gutter mark take their color from scopes a color scheme can set, so they could come from the recipe instead of a stock orange-red. The error popup is the LSP package's own styling, adjustable from Sublime's User folder but not the scheme's.
 - Color blindness needs real people to test with; the lightness steps carry differences where hue can't.
