@@ -177,10 +177,22 @@
 				color: oklch(var(--quiet-l) 0 0);
 			}
 
+			/* Imports: their own group - not the boundary tags, not comments */
+			.i {
+				color: oklch(var(--import-l) var(--import-c) var(--import-h));
+			}
+
 			/* Comments: their own lightness, a touch of hue, and italic, so they never read as imports */
 			.c {
-				color: oklch(var(--comment-l) var(--comment-c) var(--comment-h));
+				--hue-now: var(--comment-h);
+
+				color: oklch(var(--comment-l) var(--comment-c) var(--hue-now));
 				font-style: italic;
+			}
+
+			/* Or each comment takes its own language's hue */
+			.comments-follow-language .c {
+				--hue-now: var(--language-hue, var(--comment-h));
 			}
 
 			.t {
@@ -294,6 +306,8 @@
 				chromas: [0.07, 0.12, 0.16, 0.17, 0.17],
 				chroma: 1,
 				quiet: { l: 0.66 },
+				imports: { l: 0.8, c: 0.02, h: 250 },
+				commentsFollowLanguage: false,
 				comment: { l: 0.55, c: 0.03, h: 300 },
 			};
 
@@ -305,7 +319,7 @@
 			// or confuse the block, so the samples write them as <\/script> and <\!--.
 			const FILES = {
 				'vue-file': `«q <script setup>»
-	«q import { computed } from 'vue';»
+	«i import { computed } from 'vue';»
 
 	«js.m3 const» «js.m1 props» «js.m4 =» «js.s2 defineProps»«js.m4 ({»
 		«js.m2 monster»«js.m4 :» «js.m3 Object»«js.m4 ,»
@@ -339,7 +353,7 @@
 «q </style>»`,
 
 				'php-file': `«php.m4 <?php»
-	«c // Logic on top: get the data ready, then a clean template below»
+	«c.php // Logic on top: get the data ready, then a clean template below»
 	«php.m2 $title» «php.m4 =» «php.m1 'Monster Gallery'»«php.m4 ;»
 
 	«php.m2 $monsters» «php.m4 =» «php.m4 [»
@@ -364,7 +378,7 @@
 «q </style>»
 
 «q <script>»
-	«c // One listener on the list, not one on every monster»
+	«c.js // One listener on the list, not one on every monster»
 	«js.m3 const» «js.m1 list» «js.m4 =» «js.m2 document»«js.m4 .»«js.m2 querySelector»«js.m4 (»«js.m1 '.monster-list'»«js.m4 );»
 
 	«js.m1 list»«js.m4 .»«js.m2 addEventListener»«js.m4 (»«js.m1 'click'»«js.m4 ,» «js.s2 debounce»«js.m4 (»«js.m3 function» «js.m4 (»«js.m1 event»«js.m4 ) {»
@@ -375,7 +389,7 @@
 				'html-file': `«html.m4 <!doctype html>»
 
 «html.m3 <article» «html.m2 class»«html.m4 =»«html.m1 'monster-preview'»«html.m3 >»
-	«c <\!-- Plain HTML, no host language around it --\>»
+	«c.html <\!-- Plain HTML, no host language around it --\>»
 	«html.m3 <h2>»Grumble«html.m3 </h2>»
 
 	«html.m3 <p>»Likes green«html.m3 </p>»
@@ -403,8 +417,16 @@
 						return `<span class='q'>${escape(text)}</span>`;
 					}
 
-					if (code === 'c') {
-						return `<span class='c'>${escape(text)}</span>`;
+					if (code === 'i') {
+						return `<span class='i'>${escape(text)}</span>`;
+					}
+
+					// «c.php text»: a comment, knowing its language, so it can take that hue
+					if (code === 'c' || code.startsWith('c.')) {
+						const language = code.split('.')[1];
+						const hue = language ? ` style='--language-hue: var(--${language}-main)'` : '';
+
+						return `<span class='c'${hue}>${escape(text)}</span>`;
 					}
 
 					const [family, place] = code.split('.');
@@ -418,6 +440,21 @@
 
 					return `<span class='t' style='--h: var(--${family}-${part}); --l: var(--step-${step}-l); --c: var(--step-${step}-c)'>${escape(text)}</span>`;
 				});
+			}
+
+			// Which families (and main or secondary) each file uses, for the closest-pair readout
+			const USED = {};
+
+			for (const [id, source] of Object.entries(FILES)) {
+				const pairs = new Set();
+
+				for (const match of source.matchAll(/«(\w+)\.([ms])\d /g)) {
+					if (match[1] !== 'c') {
+						pairs.add(`${match[1]}.${match[2] === 's' ? 'sub' : 'main'}`);
+					}
+				}
+
+				USED[id] = [...pairs];
 			}
 
 			for (const [id, source] of Object.entries(FILES)) {
@@ -454,6 +491,10 @@
 				root.style.setProperty('--comment-l', state.comment.l);
 				root.style.setProperty('--comment-c', state.comment.c);
 				root.style.setProperty('--comment-h', state.comment.h);
+				root.style.setProperty('--import-l', state.imports.l);
+				root.style.setProperty('--import-c', state.imports.c);
+				root.style.setProperty('--import-h', state.imports.h);
+				document.querySelector('.files').classList.toggle('comments-follow-language', state.commentsFollowLanguage);
 
 				showDistances();
 			}
@@ -475,6 +516,30 @@
 					const a = toLab(state.steps[i], state.chromas[i] * state.chroma, 0);
 					const b = toLab(state.steps[i + 1], state.chromas[i + 1] * state.chroma, 0);
 					lines.push(`  ${i + 1} to ${i + 2}  ${distance(a, b).toFixed(3)}`);
+				}
+
+				// Every color family on screen in each file, compared on step 2: the closest pair
+				// is the first place to look
+				for (const [id, used] of Object.entries(USED)) {
+					const chroma = state.chromas[1] * state.chroma;
+					const colors = used.map(function (pair) {
+						const [key, part] = pair.split('.');
+						return [pair, toLab(state.steps[1], chroma, state.families[key][part])];
+					});
+					let closest = null;
+
+					for (let i = 0; i < colors.length; i++) {
+						for (let j = i + 1; j < colors.length; j++) {
+							const gap = distance(colors[i][1], colors[j][1]);
+							if (!closest || gap < closest[0]) {
+								closest = [gap, colors[i][0], colors[j][0]];
+							}
+						}
+					}
+
+					if (closest) {
+						lines.push('', `Closest in ${id.replace('-file', '')}:`, `  ${closest[1]} / ${closest[2]}  ${closest[0].toFixed(3)}`);
+					}
 				}
 
 				lines.push('', 'Main to secondary, step 2:');
@@ -524,6 +589,10 @@
 					slider('Comments', 'comment.l', 0.3, 0.9, 0.01),
 					slider('Comment hue', 'comment.h', 0, 360, 1),
 					slider('Comment tint', 'comment.c', 0, 0.12, 0.005),
+					`<label class='slider'><span>Comment hue from its language</span><input id='follow' type='checkbox' ${state.commentsFollowLanguage ? 'checked' : ''} /><span></span></label>`,
+					slider('Imports', 'imports.l', 0.3, 0.95, 0.01),
+					slider('Import hue', 'imports.h', 0, 360, 1),
+					slider('Import tint', 'imports.c', 0, 0.12, 0.005),
 				].join('');
 
 				paint();
@@ -531,6 +600,12 @@
 
 			document.addEventListener('input', function (event) {
 				const input = event.target;
+
+				if (input.id === 'follow') {
+					state.commentsFollowLanguage = input.checked;
+					paint();
+					return;
+				}
 
 				if (input.id === 'chroma') {
 					state.chroma = Number(input.value);
