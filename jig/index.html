@@ -172,12 +172,14 @@
 				overflow-x: auto;
 			}
 
+			/* Imports and the script, template and style tags: plain and quiet, no hue */
 			.q {
-				color: var(--quiet);
+				color: oklch(var(--quiet-l) 0 0);
 			}
 
+			/* Comments: their own lightness, a touch of hue, and italic, so they never read as imports */
 			.c {
-				color: var(--comment);
+				color: oklch(var(--comment-l) var(--comment-c) var(--comment-h));
 				font-style: italic;
 			}
 
@@ -229,6 +231,12 @@
 					<input id='chroma' type='range' min='0.3' max='1.6' step='0.05' value='1' />
 					<output for='chroma'></output>
 				</label>
+
+				<h2>Quiet and comments</h2>
+
+				<p>Imports and the script, template and style tags stay plain; comments get their own lightness and a tint, and stay italic, so the two never read alike.</p>
+
+				<div id='quiet-and-comments'></div>
 
 				<h2>How far apart</h2>
 
@@ -285,6 +293,8 @@
 				steps: [0.93, 0.85, 0.77, 0.69, 0.6],
 				chromas: [0.07, 0.12, 0.16, 0.17, 0.17],
 				chroma: 1,
+				quiet: { l: 0.66 },
+				comment: { l: 0.55, c: 0.03, h: 300 },
 			};
 
 			let state = JSON.parse(JSON.stringify(START));
@@ -399,7 +409,12 @@
 
 					const [family, place] = code.split('.');
 					const part = place[0] === 's' ? 'sub' : 'main';
-					const step = place.slice(1);
+					let step = place.slice(1);
+
+					// Brackets and separators sit lowest, on step 5; operators (= : ?? =>) stay on 4
+					if (step === '4' && /^[\s{}()\[\];,.'"]+$/.test(text)) {
+						step = '5';
+					}
 
 					return `<span class='t' style='--h: var(--${family}-${part}); --l: var(--step-${step}-l); --c: var(--step-${step}-c)'>${escape(text)}</span>`;
 				});
@@ -434,6 +449,11 @@
 				});
 
 				document.querySelector('output[for="chroma"]').value = state.chroma;
+
+				root.style.setProperty('--quiet-l', state.quiet.l);
+				root.style.setProperty('--comment-l', state.comment.l);
+				root.style.setProperty('--comment-c', state.comment.c);
+				root.style.setProperty('--comment-h', state.comment.h);
 
 				showDistances();
 			}
@@ -498,6 +518,13 @@
 				}).join('');
 
 				document.getElementById('chroma').value = state.chroma;
+
+				document.getElementById('quiet-and-comments').innerHTML = [
+					slider('Imports, tags', 'quiet.l', 0.3, 0.9, 0.01),
+					slider('Comments', 'comment.l', 0.3, 0.9, 0.01),
+					slider('Comment hue', 'comment.h', 0, 360, 1),
+					slider('Comment tint', 'comment.c', 0, 0.12, 0.005),
+				].join('');
 
 				paint();
 			}
