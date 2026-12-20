@@ -1,6 +1,14 @@
 {
 	"about": "The color recipe from RECIPE.md, as the jig settled it on 2026-12-19. build_recipe.py works every color out from these numbers and writes the 'PE Island Style Recipe' Sublime scheme beside the classic one. colors.json and the classic scheme are untouched.",
 
+	"variants": {
+		"about": "Each variant is a scheme of its own in Sublime ('PE Island Style Recipe Soft' and so on), the recipe with only these numbers changed, to compare side by side. An empty one is the recipe as it is.",
+		"Recipe": {},
+		"Recipe Soft": { "scale": { "chroma": 0.85 } },
+		"Recipe Lower": { "scale": { "center": 0.74 } },
+		"Recipe Soft Lower": { "scale": { "chroma": 0.85, "center": 0.74 } }
+	},
+
 	"background": { "lightness": 0.15, "chroma": 0.015, "hue": 310 },
 
 	"scale": {

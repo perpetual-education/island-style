@@ -6,7 +6,7 @@
 	// The recipe version: built from recipe.json by build_recipe.py (the classic is built from colors.json by build.py) (github.com/perpetual-education/island-style).
 	// Install: put this file in Sublime's Packages/User folder (Preferences > Browse Packages),
 	// then Preferences > Select Color Scheme > PE Island Style.
-	"name": "PE Island Style Recipe",
+	"name": "PE Island Style editor-comment",
 	"author": "Perpetual Education",
 	"variables": {
 		"editor-background": "#0c0a0f",

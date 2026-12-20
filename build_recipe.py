@@ -21,7 +21,6 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 CLASSIC = HERE / 'sublime' / 'PE Island Style.sublime-color-scheme'
-RECIPE_SCHEME = HERE / 'sublime' / 'PE Island Style Recipe.sublime-color-scheme'
 
 
 def oklch_to_linear_rgb(lightness, chroma, hue):
@@ -169,8 +168,9 @@ def build(recipe):
 	return colors
 
 
-def write_scheme(colors):
+def write_scheme(colors, name='Recipe'):
 	text = CLASSIC.read_text()
+	path = HERE / 'sublime' / f'PE Island Style {name}.sublime-color-scheme'
 
 	for name, value in colors.items():
 		pattern = re.compile(r'^(\t\t"' + re.escape(name) + r'":\s*)"[^"]*"', re.MULTILINE)
@@ -178,18 +178,34 @@ def write_scheme(colors):
 		if count != 1:
 			raise SystemExit(f'{name}: not found in the classic scheme')
 
-	text = text.replace('"name": "PE Island Style"', '"name": "PE Island Style Recipe"', 1)
+	text = text.replace('"name": "PE Island Style"', f'"name": "PE Island Style {name}"', 1)
 	text = text.replace(
 		'// Built from colors.json by build.py',
 		'// The recipe version: built from recipe.json by build_recipe.py (the classic is built from colors.json by build.py)',
 		1,
 	)
 
-	RECIPE_SCHEME.write_text(text)
+	path.write_text(text)
+
+	return path
+
+
+def with_changes(recipe, changes):
+	"""The recipe with a variant's few numbers changed, one level deep (scale, background...)."""
+	changed = json.loads(json.dumps(recipe))
+
+	for section, values in changes.items():
+		changed[section].update(values)
+
+	return changed
 
 
 if __name__ == '__main__':
 	recipe = json.loads((HERE / 'recipe.json').read_text())
-	colors = build(recipe)
-	write_scheme(colors)
-	print(f'wrote {RECIPE_SCHEME.relative_to(HERE)} ({len(colors)} colors from the recipe)')
+
+	for name, changes in recipe['variants'].items():
+		if name == 'about':
+			continue
+		colors = build(with_changes(recipe, changes))
+		path = write_scheme(colors, name)
+		print(f'wrote {path.relative_to(HERE)} ({len(colors)} colors)')
