@@ -110,9 +110,16 @@
 				bottom: 0;
 			}
 
+			label.check {
+				display: flex;
+				gap: 0.5rem;
+				align-items: center;
+				margin: 0.25rem 0;
+			}
+
 			label.slider {
 				display: grid;
-				grid-template-columns: 5.5rem 1fr 2.5rem;
+				grid-template-columns: 7.5rem 1fr 2.5rem;
 				gap: 0.5rem;
 				align-items: center;
 			}
@@ -677,11 +684,11 @@
 				document.getElementById('chroma').value = state.chroma;
 
 				document.getElementById('quiet-and-comments').innerHTML = [
-					slider('Imports, tags', 'quiet.l', 0.3, 0.9, 0.01),
+					slider('Section tags', 'quiet.l', 0.3, 0.9, 0.01),
 					slider('Comments', 'comment.l', 0.3, 0.9, 0.01),
 					slider('Comment hue', 'comment.h', 0, 360, 1),
 					slider('Comment tint', 'comment.c', 0, 0.12, 0.005),
-					`<label class='slider'><span>Comment hue from its language</span><input id='follow' type='checkbox' ${state.commentsFollowLanguage ? 'checked' : ''} /><span></span></label>`,
+					`<label class='check'><input id='follow' type='checkbox' ${state.commentsFollowLanguage ? 'checked' : ''} /><span>Comments take their language's hue</span></label>`,
 					slider('Imports', 'imports.l', 0.3, 0.95, 0.01),
 					slider('Import hue', 'imports.h', 0, 360, 1),
 					slider('Import tint', 'imports.c', 0, 0.12, 0.005),
