@@ -80,6 +80,8 @@ That rewrites the Sublime scheme, the Zed extension and [`css/island-style.css`]
 - Sublime has one background for every file; the site tints each language's code a little.
 - In plain HTML files Sublime has no name for `<template>`, so it keeps the HTML color instead of going quiet like `<style>` and `<script>`.
 - Vue files need a Vue syntax package.
+- While you type, a word is plain text until it becomes code: `title` typed between two tags is plain, and only after Tab expands it is it a `<title>` tag. That's expected, not a missed color.
+- In a `.php` file, HTML wears PHP's HTML color (sky) even before there's any PHP in it, because the file is PHP's. The same tags in an `.html` file are HTML's own orange.
 
 ## Versions
 
