@@ -240,9 +240,11 @@
 
 				<h2>The shared ramp</h2>
 
-				<p>Step 1 is the lightest. The same five steps for every language.</p>
+				<p>Two numbers make the five steps: the center (step 3) and the interval between steps - how big a jump has to be to mean something. The same for every language.</p>
 
 				<div id='steps'></div>
+
+				<p id='step-values' class='readout'></p>
 
 				<label class='slider'>
 					<span>Chroma</span>
@@ -281,8 +283,23 @@
 				</section>
 
 				<section class='file'>
+					<div class='file-name'>style.css - CSS on its own: an import, units, math, a media query</div>
+					<pre id='css-file'></pre>
+				</section>
+
+				<section class='file'>
+					<div class='file-name'>feeding.php - plain PHP: an import, a function, math</div>
+					<pre id='php-logic-file'></pre>
+				</section>
+
+				<section class='file'>
 					<div class='file-name'>monster-gallery.php - PHP's mindset: the HTML around it is PHP's secondary</div>
 					<pre id='php-file'></pre>
+				</section>
+
+				<section class='file'>
+					<div class='file-name'>layout.js - plain JavaScript: an import, a function, math</div>
+					<pre id='js-file'></pre>
 				</section>
 
 				<section class='file'>
@@ -302,12 +319,14 @@
 					js: { name: 'JavaScript (secondary: from a library)', main: 95, sub: 60, lift: 0 },
 					vue: { name: 'Vue (secondary: its template HTML)', main: 152, sub: 181, lift: 0 },
 				},
-				steps: [0.93, 0.85, 0.77, 0.69, 0.6],
+				center: 0.77,
+				interval: 0.08,
+				steps: [],
 				chromas: [0.07, 0.12, 0.16, 0.17, 0.17],
 				chroma: 1,
 				quiet: { l: 0.66 },
 				imports: { l: 0.8, c: 0.02, h: 250 },
-				commentsFollowLanguage: false,
+				commentsFollowLanguage: true,
 				comment: { l: 0.55, c: 0.03, h: 300 },
 			};
 
@@ -350,7 +369,7 @@
 		«css.m3 padding»«css.m4 :» «css.m4 var(»«css.s2 --space-large»«css.m4 );»
 
 		«css.m2 &.scary» «css.m4 {»
-			«css.m3 border»«css.m4 :» «css.m1 1px solid» «css.m4 var(»«css.s2 --ink-error»«css.m4 );»
+			«css.m3 border»«css.m4 :» «css.m1 1»«css.m2 px» «css.m1 solid» «css.m4 var(»«css.s2 --ink-error»«css.m4 );»
 		«css.m4 }»
 	«css.m4 }»
 «q </style>»`,
@@ -391,7 +410,58 @@
 	«js.m4 }));»
 «q <\/script>»`,
 
-				'html-file': `«html.m4 <!doctype html>»
+				'css-file': `«i @import 'tokens.css';»
+
+«c.css /* A card's room grows with the screen, never past its measure */»
+«css.m2 .monster-card» «css.m4 {»
+	«css.s2 --card-space»«css.m4 :» «css.m1 1.5»«css.m2 rem»«css.m5 ;»
+
+	«css.m3 padding»«css.m4 :» «css.m4 var(»«css.s2 --card-space»«css.m4 )»«css.m5 ;»
+	«css.m3 width»«css.m4 :» «css.m4 calc(»«css.m1 100»«css.m2 %» «css.m4 -» «css.m1 2»«css.m2 rem»«css.m4 )»«css.m5 ;»
+	«css.m3 max-width»«css.m4 :» «css.m1 60»«css.m2 ch»«css.m5 ;»
+	«css.m3 border»«css.m4 :» «css.m1 1»«css.m2 px» «css.m1 solid» «css.m1 currentColor»«css.m5 ;»
+
+	«css.m2 &:hover» «css.m4 {»
+		«css.m3 transform»«css.m4 :» «css.m4 scale(»«css.m1 1.02»«css.m4 )»«css.m5 ;»
+	«css.m4 }»
+«css.m4 }»
+
+«css.m3 @media» «css.m4 (»«css.m3 min-width»«css.m4 :» «css.m1 40»«css.m2 em»«css.m4 )» «css.m4 {»
+	«css.m2 .monster-list» «css.m4 {»
+		«css.m3 grid-template-columns»«css.m4 :» «css.m4 repeat(»«css.m1 3»«css.m5 ,» «css.m1 1»«css.m2 fr»«css.m4 )»«css.m5 ;»
+	«css.m4 }»
+«css.m4 }»`,
+
+				'php-logic-file': `«php.m4 <?php»
+
+«i require('helpers.php');»
+«i use App\\Models\\Monster;»
+
+«c.php // The price of feeding every monster, tax and all»
+«php.m3 function» «php.m2 feedingCost»«php.m4 (»«php.m3 array» «php.m2 $monsters»«php.m4 ):» «php.m3 float» «php.m4 {»
+	«php.m2 $total» «php.m4 =» «php.m1 0»«php.m5 ;»
+
+	«php.m3 foreach» «php.m4 (»«php.m2 $monsters» «php.m3 as» «php.m2 $monster»«php.m4 )» «php.m4 {»
+		«php.m2 $total» «php.m4 +=» «php.m2 $monster»«php.m5 [»«php.m1 'meals'»«php.m5 ]» «php.m4 *» «php.m1 4.5»«php.m5 ;»
+	«php.m4 }»
+
+	«php.m3 return» «php.m2 round»«php.m4 (»«php.m2 $total» «php.m4 *» «php.m1 1.08»«php.m5 ,» «php.m1 2»«php.m4 )»«php.m5 ;»
+«php.m4 }»`,
+
+				'js-file': `«i import { debounce } from './helpers.js';»
+
+«c.js // How many monsters fit across the screen»
+«js.m3 function» «js.m2 perRow»«js.m4 (»«js.m1 width»«js.m4 )» «js.m4 {»
+	«js.m3 const» «js.m1 cardWidth» «js.m4 =» «js.m1 240»«js.m5 ;»
+
+	«js.m3 return» «js.m2 Math»«js.m5 .»«js.m2 max»«js.m4 (»«js.m1 1»«js.m5 ,» «js.m2 Math»«js.m5 .»«js.m2 floor»«js.m4 (»«js.m1 width» «js.m4 /» «js.m1 cardWidth»«js.m4 ))»«js.m5 ;»
+«js.m4 }»
+
+«js.m2 window»«js.m5 .»«js.m2 addEventListener»«js.m4 (»«js.m1 'resize'»«js.m5 ,» «js.s2 debounce»«js.m4 (»«js.m3 function» «js.m4 ()» «js.m4 {»
+	«js.m2 console»«js.m5 .»«js.m2 log»«js.m4 (»«js.m1 \`\${»«js.m2 perRow»«js.m4 (»«js.m2 window»«js.m5 .»«js.m2 innerWidth»«js.m4 )»«js.m1 } per row\`»«js.m4 )»«js.m5 ;»
+«js.m4 }»«js.m5 ,» «js.m1 200»«js.m4 ))»«js.m5 ;»`,
+
+				'html-file': `«q <!doctype html>»
 
 «html.m3 <article» «html.m2 class»«html.m4 =»«html.m1 'monster-preview'»«html.m3 >»
 	«c.html <\!-- Plain HTML, no host language around it --\>»
@@ -477,6 +547,14 @@
 					// apart (stored as the distance from the shared middle step)
 					root.style.setProperty(`--${key}-lift`, family.lift || 0);
 				}
+
+				// The five steps come from two numbers: the center, and the interval between steps
+				state.steps = [2, 1, 0, -1, -2].map(function (place) {
+					return Number((state.center + place * state.interval).toFixed(3));
+				});
+				document.getElementById('step-values').textContent = 'Steps: ' + state.steps.map(function (lightness) {
+					return lightness.toFixed(2);
+				}).join('  ');
 
 				state.steps.forEach(function (lightness, i) {
 					root.style.setProperty(`--step-${i + 1}-l`, lightness);
@@ -591,9 +669,10 @@
 					</div>`;
 				}).join('');
 
-				document.getElementById('steps').innerHTML = state.steps.map(function (lightness, i) {
-					return slider(`Step ${i + 1}`, `steps.${i}`, 0.4, 0.98, 0.01);
-				}).join('');
+				document.getElementById('steps').innerHTML = [
+					slider('Center', 'center', 0.55, 0.85, 0.005),
+					slider('Interval', 'interval', 0.03, 0.12, 0.005),
+				].join('');
 
 				document.getElementById('chroma').value = state.chroma;
 
