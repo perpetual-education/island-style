@@ -1,0 +1,542 @@
+<!doctype html>
+
+<html lang='en'>
+	<head>
+		<meta charset='utf-8' />
+		<meta name='viewport' content='width=device-width, initial-scale=1' />
+
+		<title>Island Style - the color jig</title>
+
+		<style>
+			/*
+				The jig: a place to try colors without touching colors.json.
+
+				Every language is one hue for its main color and one for its secondary.
+				Every token sits on one of five steps of a shared ramp (lightness and
+				chroma), the same for every language, so every language gets the same
+				differentiation. A token's color is oklch(its step's lightness, its step's
+				chroma, its language's hue).
+			*/
+
+			:root {
+				--ground: #0e0a12;
+				--ink: #e8e4ec;
+				--quiet: #8a8494;
+				--comment: #6f6a78;
+
+				color-scheme: dark;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				font-family: system-ui, sans-serif;
+				background: #17131c;
+				color: var(--ink);
+			}
+
+			.jig {
+				display: grid;
+				grid-template-columns: 22rem 1fr;
+				min-height: 100vh;
+			}
+
+			.controls {
+				padding: 1.25rem;
+				border-right: 1px solid #2a2431;
+				font-size: 0.85rem;
+				overflow-y: auto;
+				max-height: 100vh;
+				position: sticky;
+				top: 0;
+			}
+
+			.controls h1 {
+				font-size: 1.1rem;
+				margin: 0 0 0.25rem;
+			}
+
+			.controls h2 {
+				font-size: 0.8rem;
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				color: var(--quiet);
+				margin: 1.5rem 0 0.5rem;
+			}
+
+			.controls p {
+				color: var(--quiet);
+				margin: 0 0 0.75rem;
+				line-height: 1.4;
+			}
+
+			.family {
+				display: grid;
+				grid-template-columns: 2.5rem 1fr;
+				gap: 0.25rem 0.75rem;
+				align-items: center;
+				margin-bottom: 0.9rem;
+			}
+
+			.family-name {
+				grid-column: 1 / -1;
+				font-weight: 600;
+			}
+
+			.swatches {
+				position: relative;
+				width: 2.5rem;
+				height: 2.5rem;
+				grid-row: span 2;
+			}
+
+			.swatches span {
+				position: absolute;
+				width: 1.7rem;
+				height: 1.7rem;
+				border-radius: 4px;
+			}
+
+			.swatches .main {
+				top: 0;
+				left: 0;
+			}
+
+			.swatches .sub {
+				right: 0;
+				bottom: 0;
+			}
+
+			label.slider {
+				display: grid;
+				grid-template-columns: 5.5rem 1fr 2.5rem;
+				gap: 0.5rem;
+				align-items: center;
+			}
+
+			label.slider output {
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+				color: var(--quiet);
+			}
+
+			input[type='range'] {
+				width: 100%;
+			}
+
+			select,
+			button {
+				font: inherit;
+			}
+
+			.readout {
+				font-family: ui-monospace, monospace;
+				font-size: 0.75rem;
+				color: var(--quiet);
+				white-space: pre;
+				line-height: 1.5;
+			}
+
+			.files {
+				padding: 1.25rem;
+				display: grid;
+				gap: 1.25rem;
+				align-content: start;
+			}
+
+			.file {
+				background: var(--ground);
+				border-radius: 6px;
+				overflow: hidden;
+			}
+
+			.file-name {
+				padding: 0.5rem 1rem;
+				font-family: ui-monospace, monospace;
+				font-size: 0.8rem;
+				color: var(--quiet);
+				border-bottom: 1px solid #241f2a;
+			}
+
+			pre {
+				margin: 0;
+				padding: 1rem;
+				font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+				font-size: 15px;
+				line-height: 1.55;
+				tab-size: 3;
+				color: var(--ink);
+				overflow-x: auto;
+			}
+
+			.q {
+				color: var(--quiet);
+			}
+
+			.c {
+				color: var(--comment);
+				font-style: italic;
+			}
+
+			.t {
+				color: oklch(var(--l) var(--c) var(--h));
+			}
+
+			.see-as-deuteranopia .files { filter: url(#deuteranopia); }
+			.see-as-protanopia .files { filter: url(#protanopia); }
+			.see-as-tritanopia .files { filter: url(#tritanopia); }
+			.see-as-gray .files { filter: grayscale(1); }
+		</style>
+	</head>
+
+	<body>
+		<!-- Rough simulations of the common kinds of color blindness -->
+		<svg width='0' height='0' style='position: absolute'>
+			<filter id='protanopia'>
+				<feColorMatrix values='0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0' />
+			</filter>
+			<filter id='deuteranopia'>
+				<feColorMatrix values='0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0' />
+			</filter>
+			<filter id='tritanopia'>
+				<feColorMatrix values='0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0' />
+			</filter>
+		</svg>
+
+		<div class='jig'>
+			<aside class='controls'>
+				<h1>The color jig</h1>
+
+				<p>Try colors here; nothing changes in colors.json. Each language is one hue for its main color and one for its secondary. Every token sits on one of five shared steps, so every language gets the same differentiation.</p>
+
+				<h2>Languages</h2>
+
+				<p>Each language's tokens all build off its one hue. Stay out of deep blue, roughly 255 to 290: OKLCH can't hold much color there at these lightnesses, so the steps go flat or slide toward purple.</p>
+
+				<div id='families'></div>
+
+				<h2>The shared ramp</h2>
+
+				<p>Step 1 is the lightest. The same five steps for every language.</p>
+
+				<div id='steps'></div>
+
+				<label class='slider'>
+					<span>Chroma</span>
+					<input id='chroma' type='range' min='0.3' max='1.6' step='0.05' value='1' />
+					<output for='chroma'></output>
+				</label>
+
+				<h2>How far apart</h2>
+
+				<p>Distance in OKLab between neighboring steps (the same for every hue), and between each language's main and secondary on step 2. About 0.02 is the least an eye sees on big patches; text needs much more.</p>
+
+				<div id='readout' class='readout'></div>
+
+				<h2>See it as</h2>
+
+				<select id='see-as'>
+					<option value=''>Typical color vision</option>
+					<option value='deuteranopia'>Deuteranopia (rough)</option>
+					<option value='protanopia'>Protanopia (rough)</option>
+					<option value='tritanopia'>Tritanopia (rough)</option>
+					<option value='gray'>No color at all</option>
+				</select>
+
+				<h2>Keep it</h2>
+
+				<p>Copies the hues and the ramp, to put into colors.json by hand.</p>
+
+				<button id='copy' type='button'>Copy the values</button>
+				<button id='reset' type='button'>Start over</button>
+			</aside>
+
+			<main class='files'>
+				<section class='file'>
+					<div class='file-name'>MonsterPreview.vue - Vue's mindset: the template's HTML is Vue's secondary</div>
+					<pre id='vue-file'></pre>
+				</section>
+
+				<section class='file'>
+					<div class='file-name'>monster-gallery.php - PHP's mindset: the HTML around it is PHP's secondary</div>
+					<pre id='php-file'></pre>
+				</section>
+
+				<section class='file'>
+					<div class='file-name'>monster.html - HTML on its own, its own main color</div>
+					<pre id='html-file'></pre>
+				</section>
+			</main>
+		</div>
+
+		<script>
+			// Where the jig starts: close to today's colors.json
+			const START = {
+				families: {
+					html: { name: 'HTML', main: 55, sub: 30 },
+					css: { name: 'CSS (secondary: custom properties)', main: 252, sub: 346 },
+					js: { name: 'JavaScript (secondary: from a library)', main: 95, sub: 60 },
+					php: { name: 'PHP (secondary: its HTML)', main: 305, sub: 232 },
+					vue: { name: 'Vue (secondary: its template HTML)', main: 152, sub: 181 },
+				},
+				steps: [0.93, 0.85, 0.77, 0.69, 0.6],
+				chromas: [0.07, 0.12, 0.16, 0.17, 0.17],
+				chroma: 1,
+			};
+
+			let state = JSON.parse(JSON.stringify(START));
+
+			// A file written with marks: «family.part step text», part m (main) or s (secondary).
+			// Anything outside the marks is plain ink; «q text» is quiet, «c text» a comment.
+			const FILES = {
+				'vue-file': `«q <script setup>»
+	«q import { computed } from 'vue';»
+
+	«js.m3 const» «js.m1 props» «js.m4 =» «js.s2 defineProps»«js.m4 ({»
+		«js.m2 monster»«js.m4 :» «js.m3 Object»«js.m4 ,»
+	«js.m4 });»
+
+	«js.s2 defineEmits»«js.m4 ([»«js.m1 'pet'»«js.m4 ]);»
+
+	«js.m3 const» «js.m1 name» «js.m4 =» «js.s2 computed»«js.m4 (»«js.m3 function» «js.m4 () {»
+		«js.m3 return» «js.m1 props»«js.m4 .»«js.m2 monster»«js.m4 .»«js.m2 name» «js.m4 ??» «js.m1 'Unknown Monster'»«js.m4 ;»
+	«js.m4 });»
+«q </script>»
+
+«q <template>»
+	«vue.s3 <article» «vue.s2 class»«vue.s4 =»«vue.s1 'monster-preview'» «vue.m2 :class»«vue.m4 =»«vue.m4 '{» «vue.m1 scary»«vue.m4 :» «vue.m1 monster.isScary» «vue.m4 }'»«vue.s3 >»
+		«vue.s3 <h2>»«vue.m4 {{»«vue.m1 name»«vue.m4 }}»«vue.s3 </h2>»
+
+		«vue.s3 <p» «vue.m2 v-if»«vue.m4 =»«vue.m4 '»«vue.m1 monster.favoriteColor»«vue.m4 '»«vue.s3 >»Likes «vue.m4 {{»«vue.m1 monster.favoriteColor»«vue.m4 }}»«vue.s3 </p>»
+
+		«vue.s3 <button» «vue.s2 type»«vue.s4 =»«vue.s1 'button'» «vue.m2 @click»«vue.m4 =»«vue.m4 '»«vue.m1 $emit("pet")»«vue.m4 '»«vue.s3 >»Pet «vue.m4 {{»«vue.m1 name»«vue.m4 }}»«vue.s3 </button>»
+	«vue.s3 </article>»
+«q </template>»
+
+«q <style scoped>»
+	«css.m2 .monster-preview» «css.m4 {»
+		«css.m3 padding»«css.m4 :» «css.m4 var(»«css.s2 --space-large»«css.m4 );»
+
+		«css.m2 &.scary» «css.m4 {»
+			«css.m3 border»«css.m4 :» «css.m1 1px solid» «css.m4 var(»«css.s2 --ink-error»«css.m4 );»
+		«css.m4 }»
+	«css.m4 }»
+«q </style>»`,
+
+				'php-file': `«php.m4 <?php»
+	«c // Logic on top: get the data ready, then a clean template below»
+	«php.m2 $title» «php.m4 =» «php.m1 'Monster Gallery'»«php.m4 ;»
+
+	«php.m2 $monsters» «php.m4 =» «php.m4 [»
+		«php.m4 [»«php.m1 'name'» «php.m4 =>» «php.m1 'Grumble'»«php.m4 ,» «php.m1 'isScary'» «php.m4 =>» «php.m3 false»«php.m4 ],»
+	«php.m4 ];»
+«php.m4 ?>»
+
+«php.s3 <ul» «php.s2 class»«php.s4 =»«php.s1 'monster-list'»«php.s3 >»
+	«php.m4 <?php» «php.m3 foreach» «php.m4 (»«php.m2 $monsters» «php.m3 as» «php.m2 $monster»«php.m4 ) { ?>»
+		«php.s3 <li» «php.s2 class»«php.s4 =»«php.s1 'monster»«php.m4 <?=»«php.m2 $monster»«php.m4 [»«php.m1 'isScary'»«php.m4 ] ?»«php.m1 ' scary'» «php.m4 :» «php.m1 ''»«php.m4 ?>»«php.s1 '»«php.s3 >»
+			«php.s3 <h2>»«php.m4 <?=»«php.m2 $monster»«php.m4 [»«php.m1 'name'»«php.m4 ]?>»«php.s3 </h2>»
+		«php.s3 </li>»
+	«php.m4 <?php } ?>»
+«php.s3 </ul>»
+
+«q <style>»
+	«css.m2 .monster-list» «css.m4 {»
+		«css.s2 --gap»«css.m4 :» «css.m1 1rem»«css.m4 ;»
+		«css.m3 display»«css.m4 :» «css.m1 grid»«css.m4 ;»
+		«css.m3 gap»«css.m4 :» «css.m4 var(»«css.s2 --gap»«css.m4 );»
+	«css.m4 }»
+«q </style>»
+
+«q <script>»
+	«c // One listener on the list, not one on every monster»
+	«js.m3 const» «js.m1 list» «js.m4 =» «js.m2 document»«js.m4 .»«js.m2 querySelector»«js.m4 (»«js.m1 '.monster-list'»«js.m4 );»
+
+	«js.m1 list»«js.m4 .»«js.m2 addEventListener»«js.m4 (»«js.m1 'click'»«js.m4 ,» «js.s2 debounce»«js.m4 (»«js.m3 function» «js.m4 (»«js.m1 event»«js.m4 ) {»
+		«js.m1 event»«js.m4 .»«js.m2 target»«js.m4 .»«js.m2 classList»«js.m4 .»«js.m2 toggle»«js.m4 (»«js.m1 'is-open'»«js.m4 );»
+	«js.m4 }));»
+«q </script>»`,
+
+				'html-file': `«html.m4 <!doctype html>»
+
+«html.m3 <article» «html.m2 class»«html.m4 =»«html.m1 'monster-preview'»«html.m3 >»
+	«c <!-- Plain HTML, no host language around it -->»
+	«html.m3 <h2>»Grumble«html.m3 </h2>»
+
+	«html.m3 <p>»Likes green«html.m3 </p>»
+
+	«html.m3 <button» «html.m2 type»«html.m4 =»«html.m1 'button'»«html.m3 >»Pet Grumble«html.m3 </button>»
+«html.m3 </article>»`,
+			};
+
+			function escape(text) {
+				return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+			}
+
+			// «js.m3 const» -> a span the ramp and the family's hue paint
+			function render(source) {
+				return source.replace(/«([^»]*)»|[^«]+/g, function (whole, mark) {
+					if (mark === undefined) {
+						return escape(whole);
+					}
+
+					const space = mark.indexOf(' ');
+					const code = mark.slice(0, space);
+					const text = mark.slice(space + 1);
+
+					if (code === 'q') {
+						return `<span class='q'>${escape(text)}</span>`;
+					}
+
+					if (code === 'c') {
+						return `<span class='c'>${escape(text)}</span>`;
+					}
+
+					const [family, place] = code.split('.');
+					const part = place[0] === 's' ? 'sub' : 'main';
+					const step = place.slice(1);
+
+					return `<span class='t' style='--h: var(--${family}-${part}); --l: var(--step-${step}-l); --c: var(--step-${step}-c)'>${escape(text)}</span>`;
+				});
+			}
+
+			for (const [id, source] of Object.entries(FILES)) {
+				document.getElementById(id).innerHTML = render(source);
+			}
+
+			const root = document.documentElement;
+
+			function paint() {
+				for (const [key, family] of Object.entries(state.families)) {
+					root.style.setProperty(`--${key}-main`, family.main);
+					root.style.setProperty(`--${key}-sub`, family.sub);
+				}
+
+				state.steps.forEach(function (lightness, i) {
+					root.style.setProperty(`--step-${i + 1}-l`, lightness);
+					root.style.setProperty(`--step-${i + 1}-c`, (state.chromas[i] * state.chroma).toFixed(3));
+				});
+
+				document.querySelectorAll('[data-swatch]').forEach(function (swatch) {
+					const [key, part] = swatch.dataset.swatch.split('.');
+					swatch.style.background = `oklch(0.77 ${(0.16 * state.chroma).toFixed(3)} ${state.families[key][part]})`;
+				});
+
+				document.querySelectorAll('output[data-for]').forEach(function (output) {
+					output.value = output.dataset.for.split('.').reduce(function (value, key) {
+						return value[key];
+					}, state);
+				});
+
+				document.querySelector('output[for="chroma"]').value = state.chroma;
+
+				showDistances();
+			}
+
+			// OKLab distance: the same lightness and chroma on one hue differ only by those two
+			function toLab(l, c, h) {
+				const angle = h * Math.PI / 180;
+				return [l, c * Math.cos(angle), c * Math.sin(angle)];
+			}
+
+			function distance(a, b) {
+				return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+			}
+
+			function showDistances() {
+				const lines = ['Neighboring steps:'];
+
+				for (let i = 0; i < 4; i++) {
+					const a = toLab(state.steps[i], state.chromas[i] * state.chroma, 0);
+					const b = toLab(state.steps[i + 1], state.chromas[i + 1] * state.chroma, 0);
+					lines.push(`  ${i + 1} to ${i + 2}  ${distance(a, b).toFixed(3)}`);
+				}
+
+				lines.push('', 'Main to secondary, step 2:');
+
+				for (const [key, family] of Object.entries(state.families)) {
+					const chroma = state.chromas[1] * state.chroma;
+					const a = toLab(state.steps[1], chroma, family.main);
+					const b = toLab(state.steps[1], chroma, family.sub);
+					lines.push(`  ${key.padEnd(5)} ${distance(a, b).toFixed(3)}`);
+				}
+
+				document.getElementById('readout').textContent = lines.join('\n');
+			}
+
+			function slider(label, path, min, max, step) {
+				const value = path.split('.').reduce(function (value, key) {
+					return value[key];
+				}, state);
+
+				return `<label class='slider'>
+					<span>${label}</span>
+					<input type='range' min='${min}' max='${max}' step='${step}' value='${value}' data-path='${path}' />
+					<output data-for='${path}'></output>
+				</label>`;
+			}
+
+			function build() {
+				document.getElementById('families').innerHTML = Object.entries(state.families).map(function ([key, family]) {
+					return `<div class='family'>
+						<span class='family-name'>${family.name}</span>
+						<span class='swatches'><span class='main' data-swatch='${key}.main'></span><span class='sub' data-swatch='${key}.sub'></span></span>
+						<div>
+							${slider('Main hue', `families.${key}.main`, 0, 360, 1)}
+							${slider('Secondary', `families.${key}.sub`, 0, 360, 1)}
+						</div>
+					</div>`;
+				}).join('');
+
+				document.getElementById('steps').innerHTML = state.steps.map(function (lightness, i) {
+					return slider(`Step ${i + 1}`, `steps.${i}`, 0.4, 0.98, 0.01);
+				}).join('');
+
+				document.getElementById('chroma').value = state.chroma;
+
+				paint();
+			}
+
+			document.addEventListener('input', function (event) {
+				const input = event.target;
+
+				if (input.id === 'chroma') {
+					state.chroma = Number(input.value);
+					paint();
+					return;
+				}
+
+				if (!input.dataset.path) {
+					return;
+				}
+
+				const keys = input.dataset.path.split('.');
+				const last = keys.pop();
+				const holder = keys.reduce(function (value, key) {
+					return value[key];
+				}, state);
+
+				holder[last] = Number(input.value);
+				paint();
+			});
+
+			document.getElementById('see-as').addEventListener('change', function (event) {
+				document.body.className = event.target.value ? `see-as-${event.target.value}` : '';
+			});
+
+			document.getElementById('copy').addEventListener('click', function () {
+				navigator.clipboard.writeText(JSON.stringify(state, null, '\t'));
+			});
+
+			document.getElementById('reset').addEventListener('click', function () {
+				state = JSON.parse(JSON.stringify(START));
+				build();
+			});
+
+			build();
+		</script>
+	</body>
+</html>
