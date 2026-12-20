@@ -1,0 +1,83 @@
+{
+	"about": "The color recipe from RECIPE.md, as the jig settled it on 2026-12-19. build_recipe.py works every color out from these numbers and writes the 'PE Island Style Recipe' Sublime scheme beside the classic one. colors.json and the classic scheme are untouched.",
+
+	"background": { "lightness": 0.15, "chroma": 0.015, "hue": 310 },
+
+	"scale": {
+		"about": "Five steps from a center and an interval; step 1 is the lightest on a dark background. Each step's own chroma, times the overall chroma.",
+		"center": 0.77,
+		"interval": 0.08,
+		"chromas": [0.07, 0.12, 0.16, 0.17, 0.17],
+		"chroma": 1
+	},
+
+	"languages": {
+		"about": "Each language: a main hue and a secondary hue, and a center offset (0 is the shared center).",
+		"html": { "main": 55, "secondary": 30, "center": 0 },
+		"css": { "main": 252, "secondary": 346, "center": 0 },
+		"php": { "main": 305, "secondary": 232, "center": 0 },
+		"javascript": { "main": 95, "secondary": 60, "center": 0 },
+		"vue": { "main": 152, "secondary": 181, "center": 0 }
+	},
+
+	"comments": { "lightness": 0.55, "chroma": 0.03, "hue": 300 },
+
+	"roles": {
+		"about": "Which step each of the Sublime scheme's colors sits on: [language, main or secondary, step]. The HTML around PHP and around Vue is that host's secondary. JSON and SQL aren't in the recipe yet and keep their classic colors.",
+		"html-tag": ["html", "main", 3],
+		"html-attribute": ["html", "main", 2],
+		"html-string": ["html", "main", 1],
+		"html-punctuation": ["html", "main", 5],
+
+		"css-selector": ["css", "main", 2],
+		"css-property": ["css", "main", 3],
+		"css-string": ["css", "main", 1],
+		"css-number": ["css", "main", 1],
+		"css-unit": ["css", "main", 2],
+		"css-keyword": ["css", "main", 3],
+		"css-punctuation": ["css", "main", 5],
+		"css-class": ["css", "main", 2],
+		"css-custom-property": ["css", "secondary", 2],
+
+		"javascript-keyword": ["javascript", "main", 3],
+		"javascript-function": ["javascript", "main", 2],
+		"javascript-string": ["javascript", "main", 1],
+		"javascript-number": ["javascript", "main", 1],
+		"javascript-property": ["javascript", "main", 2],
+		"javascript-operator": ["javascript", "main", 4],
+		"javascript-punctuation": ["javascript", "main", 5],
+
+		"around-php-tag": ["php", "secondary", 3],
+		"around-php-attribute": ["php", "secondary", 2],
+		"around-php-string": ["php", "secondary", 1],
+		"around-php-punctuation": ["php", "secondary", 5],
+
+		"around-vue-tag": ["vue", "secondary", 3],
+		"around-vue-attribute": ["vue", "secondary", 2],
+		"around-vue-string": ["vue", "secondary", 1],
+		"around-vue-punctuation": ["vue", "secondary", 5],
+
+		"php-keyword": ["php", "main", 3],
+		"php-tag": ["php", "main", 4],
+		"php-attribute": ["php", "main", 2],
+		"php-function": ["php", "main", 2],
+		"php-variable": ["php", "main", 2],
+		"php-string": ["php", "main", 1],
+		"php-number": ["php", "main", 1],
+		"php-operator": ["php", "main", 4],
+		"php-delimiter": ["php", "main", 5],
+		"php-meta": ["php", "main", 4],
+		"php-punctuation": ["php", "main", 5],
+		"php-special": ["php", "main", 3],
+
+		"vue-keyword": ["vue", "main", 3],
+		"vue-function": ["vue", "main", 2],
+		"vue-string": ["vue", "main", 1],
+		"vue-number": ["vue", "main", 1],
+		"vue-property": ["vue", "main", 2],
+		"vue-tag": ["vue", "main", 3],
+		"vue-attribute": ["vue", "main", 2],
+		"vue-island": ["vue", "main", 1],
+		"vue-punctuation": ["vue", "main", 4]
+	}
+}

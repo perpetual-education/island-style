@@ -1,0 +1,172 @@
+"""
+Build the 'PE Island Style Recipe' Sublime scheme from recipe.json.
+
+    python3 build_recipe.py
+
+It takes the classic scheme (sublime/PE Island Style.sublime-color-scheme, built
+by build.py from colors.json), keeps every rule as it is, and replaces only the
+colors its variables name, each worked out from the recipe: a language's hue,
+the step its role sits on, and that step's lightness and chroma. Sublime can't
+read OKLCH, so each color is turned into hex here, with its chroma eased down
+until it fits the screen's colors, the way a browser does.
+
+The classic scheme and colors.json are untouched: both schemes can sit side by
+side, and you switch in Preferences > Select Color Scheme.
+"""
+
+import json
+import math
+import re
+from pathlib import Path
+
+HERE = Path(__file__).parent
+CLASSIC = HERE / 'sublime' / 'PE Island Style.sublime-color-scheme'
+RECIPE_SCHEME = HERE / 'sublime' / 'PE Island Style Recipe.sublime-color-scheme'
+
+
+def oklch_to_linear_rgb(lightness, chroma, hue):
+	angle = math.radians(hue)
+	a = chroma * math.cos(angle)
+	b = chroma * math.sin(angle)
+
+	l_ = lightness + 0.3963377774 * a + 0.2158037573 * b
+	m_ = lightness - 0.1055613458 * a - 0.0638541728 * b
+	s_ = lightness - 0.0894841775 * a - 1.2914855480 * b
+
+	l, m, s = l_ ** 3, m_ ** 3, s_ ** 3
+
+	return (
+		4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+		-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+		-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+	)
+
+
+def fits(rgb):
+	return all(-0.0001 <= channel <= 1.0001 for channel in rgb)
+
+
+def encode(channel):
+	channel = min(max(channel, 0), 1)
+
+	if channel <= 0.0031308:
+		return 12.92 * channel
+
+	return 1.055 * channel ** (1 / 2.4) - 0.055
+
+
+def linear_rgb_to_oklab(rgb):
+	r, g, b = rgb
+	l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b
+	m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b
+	s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b
+	l_, m_, s_ = (math.copysign(abs(value) ** (1 / 3), value) for value in (l, m, s))
+
+	return (
+		0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+		1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+		0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_,
+	)
+
+
+def clip(rgb):
+	return tuple(min(max(channel, 0), 1) for channel in rgb)
+
+
+def to_screen(lightness, chroma, hue):
+	"""
+	Bring a color the screen can't show back onto it the way browsers do (CSS Color 4's
+	gamut mapping): lower its chroma only until clipping what's left is too small to see
+	(0.02 in OKLab), so a saturated color stays as saturated as it can.
+	"""
+	rgb = oklch_to_linear_rgb(lightness, chroma, hue)
+
+	if fits(rgb):
+		return rgb
+
+	just_noticeable = 0.02
+	low, high = 0.0, chroma
+	starts_inside = True
+	clipped = clip(rgb)
+
+	while high - low > 0.0001:
+		middle = (low + high) / 2
+		candidate = oklch_to_linear_rgb(lightness, middle, hue)
+
+		if starts_inside and fits(candidate):
+			low = middle
+			continue
+
+		clipped = clip(candidate)
+		difference = math.dist(linear_rgb_to_oklab(clipped), linear_rgb_to_oklab(candidate))
+
+		if difference < just_noticeable:
+			if just_noticeable - difference < 0.0001:
+				return clipped
+			starts_inside = False
+			low = middle
+		else:
+			high = middle
+
+	return clipped
+
+
+def oklch_to_hex(lightness, chroma, hue):
+	rgb = to_screen(lightness, chroma, hue)
+
+	return '#' + ''.join(f'{round(encode(channel) * 255):02x}' for channel in rgb)
+
+
+def steps(scale):
+	"""Five steps from the center and the interval: step 1 is the lightest."""
+	return [scale['center'] + place * scale['interval'] for place in (2, 1, 0, -1, -2)]
+
+
+def build(recipe):
+	scale = recipe['scale']
+	lightnesses = steps(scale)
+	colors = {}
+
+	for role, place in recipe['roles'].items():
+		if role == 'about':
+			continue
+		language, part, step = place
+		family = recipe['languages'][language]
+		hue = family['main'] if part == 'main' else family['secondary']
+		lightness = lightnesses[step - 1] + family.get('center', 0)
+		chroma = scale['chromas'][step - 1] * scale['chroma']
+		colors[role] = oklch_to_hex(lightness, chroma, hue)
+
+	background = recipe['background']
+	colors['editor-background'] = oklch_to_hex(background['lightness'], background['chroma'], background['hue'])
+
+	comments = recipe['comments']
+	colors['editor-comment'] = oklch_to_hex(comments['lightness'], comments['chroma'], comments['hue'])
+
+	return colors
+
+
+def write_scheme(colors):
+	text = CLASSIC.read_text()
+
+	for name, value in colors.items():
+		pattern = re.compile(r'^(\t\t"' + re.escape(name) + r'":\s*)"[^"]*"', re.MULTILINE)
+		text, count = pattern.subn(r'\g<1>"' + value + '"', text, count=1)
+		if count != 1:
+			raise SystemExit(f'{name}: not found in the classic scheme')
+
+	text = text.replace('"name": "PE Island Style"', '"name": "PE Island Style Recipe"', 1)
+	text = text.replace(
+		'// Built from colors.json by build.py',
+		'// The recipe version: built from recipe.json by build_recipe.py (the classic is built from colors.json by build.py)',
+		1,
+	)
+
+	RECIPE_SCHEME.write_text(text)
+
+
+if __name__ == '__main__':
+	recipe = json.loads((HERE / 'recipe.json').read_text())
+	colors = build(recipe)
+	write_scheme(colors)
+	print(f'wrote {RECIPE_SCHEME.relative_to(HERE)} ({len(colors)} colors from the recipe)')

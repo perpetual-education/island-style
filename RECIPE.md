@@ -46,7 +46,7 @@ Most people need to get to work, not think about colors. So the choices open one
 1. The languages you work in, so your examples show just those.
 2. A language's hue: the ten numbers.
 3. The next box: center and interval, chroma, comments, imports, background.
-4. Anything past that.
+4. Anything past that, down to a color for a single token (Derek: "If people really wanted to do per token, we could still offer them that access as an override as well"). Hooking every token to its language's one hue is the default and the big win; per-token colors are the deepest override, not the way in.
 
 The flavors we ship are few, and they're our decisions. Anything wilder is for people to make with the same recipe and share.
 
@@ -57,6 +57,10 @@ Defaults, then a small file holding only what a person changed, merged over the 
 - **On the web:** remembered in the browser and applied as custom properties.
 - **Sublime:** Sublime merges a color scheme of the same name in the User folder over the package's. That needs the scheme installed as its own package, not in the User folder as the install steps say today, and the colors worked out ahead (Sublime can't do OKLCH).
 - **Zed:** its theme overrides setting.
+
+## Try it in Sublime now
+
+`recipe.json` holds the jig's numbers, and `python3 build_recipe.py` builds **PE Island Style Recipe**, a second Sublime scheme beside the classic one: the same rules, every color worked out from the recipe, and brought onto the screen the way browsers do, so it matches the jig. Pick it in Preferences > Select Color Scheme; the classic stays as it is. JSON and SQL keep their classic colors, and comments are one color for now (the jig's tint by language needs rules per language).
 
 ## What locking it in would take
 
