@@ -226,9 +226,15 @@
 
 				<p>Try colors here; nothing changes in colors.json. Each language is one hue for its main color and one for its secondary. Every token sits on one of five shared steps, so every language gets the same differentiation.</p>
 
+				<h2>Quiet and comments</h2>
+
+				<p>Imports and the script, template and style tags stay plain; comments get their own lightness and a tint, and stay italic, so the two never read alike.</p>
+
+				<div id='quiet-and-comments'></div>
+
 				<h2>Languages</h2>
 
-				<p>Each language's tokens all build off its one hue. Stay out of deep blue, roughly 255 to 290: OKLCH can't hold much color there at these lightnesses, so the steps go flat or slide toward purple.</p>
+				<p>In the order they're learned. Each language's tokens all build off its one hue. Stay out of deep blue, roughly 255 to 290: OKLCH can't hold much color there at these lightnesses, so the steps go flat or slide toward purple.</p>
 
 				<div id='families'></div>
 
@@ -243,12 +249,6 @@
 					<input id='chroma' type='range' min='0.3' max='1.6' step='0.05' value='1' />
 					<output for='chroma'></output>
 				</label>
-
-				<h2>Quiet and comments</h2>
-
-				<p>Imports and the script, template and style tags stay plain; comments get their own lightness and a tint, and stay italic, so the two never read alike.</p>
-
-				<div id='quiet-and-comments'></div>
 
 				<h2>How far apart</h2>
 
@@ -276,8 +276,8 @@
 
 			<main class='files'>
 				<section class='file'>
-					<div class='file-name'>MonsterPreview.vue - Vue's mindset: the template's HTML is Vue's secondary</div>
-					<pre id='vue-file'></pre>
+					<div class='file-name'>monster.html - HTML on its own, its own main color</div>
+					<pre id='html-file'></pre>
 				</section>
 
 				<section class='file'>
@@ -286,8 +286,8 @@
 				</section>
 
 				<section class='file'>
-					<div class='file-name'>monster.html - HTML on its own, its own main color</div>
-					<pre id='html-file'></pre>
+					<div class='file-name'>MonsterPreview.vue - Vue's mindset: the template's HTML is Vue's secondary</div>
+					<pre id='vue-file'></pre>
 				</section>
 			</main>
 		</div>
@@ -298,8 +298,8 @@
 				families: {
 					html: { name: 'HTML', main: 55, sub: 30, lift: 0 },
 					css: { name: 'CSS (secondary: custom properties)', main: 252, sub: 346, lift: 0 },
-					js: { name: 'JavaScript (secondary: from a library)', main: 95, sub: 60, lift: 0 },
 					php: { name: 'PHP (secondary: its HTML)', main: 305, sub: 232, lift: 0 },
+					js: { name: 'JavaScript (secondary: from a library)', main: 95, sub: 60, lift: 0 },
 					vue: { name: 'Vue (secondary: its template HTML)', main: 152, sub: 181, lift: 0 },
 				},
 				steps: [0.93, 0.85, 0.77, 0.69, 0.6],
