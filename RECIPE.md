@@ -18,17 +18,17 @@ Instead of naming a shade for every token in every language (about 50 picks), ev
 
 A token's color is `oklch(its step's lightness, its step's chroma, its language's hue)`. OKLCH's lightness is lightness as eyes see it, so the same step reads as the same step in every hue.
 
-## Intervals, not more steps
+## How many steps
 
 The readable range is fixed: too light and a color washes out toward white, too dark and text stops reading on its ground. More steps only make each step smaller. Five steps about 0.08 apart (in OKLab distance) held up; six would bring neighbors to about 0.066, where tokens side by side start to blur. So the scale is designed from the gap that means something, and the count follows.
 
 ## The host sets the mindset
 
-Each language owns its colors; the same role isn't the same color across languages. A CSS selector, an HTML tag and a `querySelector` string don't match: blue in the middle of yellow would break up the JavaScript, and in HTML anything can be a selector. The connections between languages are taught, not carried by color.
+Each language owns its colors; the same role isn't the same color across languages. A CSS selector, an HTML tag and a `querySelector` string don't match: blue in the middle of yellow would break up the JavaScript, and in HTML anything can be a selector. The connections between languages are something we teach; the colors don't have to carry them.
 
 Where one language lives inside another, the host's color is the mindset: HTML inside PHP is PHP's secondary, HTML inside a Vue template is Vue's secondary, and HTML only gets its own main color when it's on its own. One main and one secondary per language, never a third. JavaScript's secondary is for names that come from outside the file (`defineProps`, `computed`, a library's `debounce`); names you make yourself stay its main color.
 
-## Measured, not guessed
+## Measuring the distances
 
 The jig shows OKLab distances live: between neighboring steps, between each language's main and secondary, and the closest pair of colors in each file. It found what eyes had only half noticed: on a PHP page, PHP's HTML (sky) and CSS (blue) were only 0.042 apart, the closest pair anywhere.
 
@@ -36,17 +36,17 @@ The jig shows OKLab distances live: between neighboring steps, between each lang
 
 Everything is relative to what it sits on. The default is near black, which gives the steps the most room. A grayer or tinted background is the same recipe with that one number moved. A light background is the same hues with the numbers changed: the background near white, a darker center, a tighter interval, and the scale flipped so what you read most still has the most contrast. It reads well for every language except JavaScript, whose yellow turns brown when it's dark, so a light flavor needs its own hue there (amber or orange).
 
-Section backgrounds (a tint behind each language's block in a mixed file) are an option, not the default, and only on the web: editors can only tint behind the characters.
+Section backgrounds (a tint behind each language's block in a mixed file) are an option, off by default, and only on the web: editors can only tint behind the characters.
 
 ## Layers of choice
 
-Most people need to get to work, not think about colors. So the choices open one at a time:
+Most people just want to get to work. So the choices open one at a time:
 
 0. Nothing: the default, or one of a few flavors (dark, a grayer one, light).
 1. The languages you work in, so your examples show just those.
 2. A language's hue: the ten numbers.
 3. The next box: center and interval, chroma, comments, imports, background.
-4. Anything past that, down to a color for a single token (Derek: "If people really wanted to do per token, we could still offer them that access as an override as well"). Hooking every token to its language's one hue is the default and the big win; per-token colors are the deepest override, not the way in.
+4. Anything past that, down to a color for a single token (Derek: "If people really wanted to do per token, we could still offer them that access as an override as well"). Hooking every token to its language's one hue is the default and the big win; per-token colors are the last box to open.
 
 The flavors we ship are few, and they're our decisions. Anything wilder is for people to make with the same recipe and share.
 
