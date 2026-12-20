@@ -54,7 +54,7 @@ The flavors we ship are few, and they're our decisions. Anything wilder is for p
 
 Defaults, then a small file holding only what a person changed, merged over the defaults key by key, the way editor settings work. One shape everywhere: the recipe.
 
-- **On the web:** remembered in the browser and applied as custom properties.
+- **On the web:** remembered in the browser and applied as custom properties. The web version is built like a mode (the mise-en-mode idea): the shape is fixed - every token rule reads the same step variables - and the context hands in one value. A pane or section sets its language's hues (`[data-language='php'] { --hue: 305; --hue-secondary: 232; }`), each token is `oklch(var(--step-2-l) var(--step-2-c) var(--hue))`, an island inside it sets its own hue again, and a person's override is one more layer handing in different numbers.
 - **Sublime:** Sublime merges a color scheme of the same name in the User folder over the package's. That needs the scheme installed as its own package, not in the User folder as the install steps say today, and the colors worked out ahead (Sublime can't do OKLCH).
 - **Zed:** its theme overrides setting.
 
