@@ -60,7 +60,9 @@ Defaults, then a small file holding only what a person changed, merged over the 
 
 ## Try it in Sublime now
 
-`recipe.json` holds the jig's numbers, and `python3 build_recipe.py` builds **PE Island Style Recipe**, a second Sublime scheme beside the classic one: the same rules, every color worked out from the recipe, and brought onto the screen the way browsers do, so it matches the jig. Pick it in Preferences > Select Color Scheme; the classic stays as it is. JSON and SQL keep their classic colors, and comments are one color for now (the jig's tint by language needs rules per language).
+`recipe.json` holds the jig's numbers, and `python3 build_recipe.py` builds **PE Island Style Recipe**, a second Sublime scheme beside the classic one: the same rules, every color worked out from the recipe, and brought onto the screen the way browsers do, so it matches the jig. Pick it in Preferences > Select Color Scheme; the classic stays as it is.
+
+Sublime on a Mac reads a scheme's hex colors as Display P3, the screen's wider color space, not as sRGB the way the web does, so sRGB numbers come out brighter and more saturated there than in a browser (measured: the scheme's #e0baff showed as #e8b8ff). The Recipe scheme is worked out in P3 for that reason, so it matches the jig as Chrome draws it on the same screen. The classic scheme's Tailwind colors are written as sRGB, so they show a little hotter in Sublime than on the web. JSON and SQL keep their classic colors, and comments are one color for now (the jig's tint by language needs rules per language).
 
 ## What locking it in would take
 

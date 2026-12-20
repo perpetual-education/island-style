@@ -42,6 +42,29 @@ def oklch_to_linear_rgb(lightness, chroma, hue):
 	)
 
 
+def mix(matrix, vector):
+	return tuple(sum(weight * value for weight, value in zip(row, vector)) for row in matrix)
+
+
+# Sublime on a Mac draws a scheme's hex colors as Display P3, the screen's own wider color
+# space, not as sRGB the way the web does (measured 2026-12-19: #e0baff in the scheme showed
+# as #e8b8ff on screen, exactly what sRGB numbers read as P3 come to). Chrome draws an OKLCH
+# color in P3 on the same screen. So the colors are worked out in P3 and written as P3, and
+# Sublime shows what the jig shows.
+SRGB_TO_XYZ = ((0.4124564, 0.3575761, 0.1804375), (0.2126729, 0.7151522, 0.0721750), (0.0193339, 0.1191920, 0.9503041))
+XYZ_TO_P3 = ((2.4934969, -0.9313836, -0.4027108), (-0.8294890, 1.7626641, 0.0236247), (0.0358458, -0.0761724, 0.9568845))
+P3_TO_XYZ = ((0.4865709, 0.2656677, 0.1982173), (0.2289746, 0.6917385, 0.0792869), (0.0, 0.0451134, 1.0439444))
+XYZ_TO_SRGB = ((3.2404542, -1.5371385, -0.4985314), (-0.9692660, 1.8760108, 0.0415560), (0.0556434, -0.2040259, 1.0572252))
+
+
+def oklch_to_linear_p3(lightness, chroma, hue):
+	return mix(XYZ_TO_P3, mix(SRGB_TO_XYZ, oklch_to_linear_rgb(lightness, chroma, hue)))
+
+
+def linear_p3_to_oklab(p3):
+	return linear_rgb_to_oklab(mix(XYZ_TO_SRGB, mix(P3_TO_XYZ, p3)))
+
+
 def fits(rgb):
 	return all(-0.0001 <= channel <= 1.0001 for channel in rgb)
 
@@ -79,7 +102,7 @@ def to_screen(lightness, chroma, hue):
 	gamut mapping): lower its chroma only until clipping what's left is too small to see
 	(0.02 in OKLab), so a saturated color stays as saturated as it can.
 	"""
-	rgb = oklch_to_linear_rgb(lightness, chroma, hue)
+	rgb = oklch_to_linear_p3(lightness, chroma, hue)
 
 	if fits(rgb):
 		return rgb
@@ -91,14 +114,14 @@ def to_screen(lightness, chroma, hue):
 
 	while high - low > 0.0001:
 		middle = (low + high) / 2
-		candidate = oklch_to_linear_rgb(lightness, middle, hue)
+		candidate = oklch_to_linear_p3(lightness, middle, hue)
 
 		if starts_inside and fits(candidate):
 			low = middle
 			continue
 
 		clipped = clip(candidate)
-		difference = math.dist(linear_rgb_to_oklab(clipped), linear_rgb_to_oklab(candidate))
+		difference = math.dist(linear_p3_to_oklab(clipped), linear_p3_to_oklab(candidate))
 
 		if difference < just_noticeable:
 			if just_noticeable - difference < 0.0001:
