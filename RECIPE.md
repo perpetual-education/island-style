@@ -72,6 +72,7 @@ Sublime on a Mac reads a scheme's hex colors as Display P3, the screen's wider c
 
 ## Still open
 
+- **Relative chroma.** Measured 2026-12-20: the recipe's chroma asks for more than some hues can show at some lightnesses, even in Display P3, so those colors are pulled back to fit (CSS blue's lightest three steps, most of PHP's sky, JavaScript yellow's darkest two; Vue green fits everywhere). It still looks right, but the languages aren't getting quite equal saturation. The proven fix is chroma as a share of what each hue can hold at that lightness (Björn Ottosson's OKHSL), so a step is equally saturated in every language and nothing needs pulling back. Part of the lock-in.
 - Whether a unit should sit one step below its number or share it.
 - How imports look across languages (CSS `@import`, PHP `require` and `use`, JavaScript `import`): one group for now.
 - Laravel: a framework color, a PHP color and a template color would be three where the recipe allows two.
