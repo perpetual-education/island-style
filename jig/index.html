@@ -473,7 +473,8 @@
 				for (const [key, family] of Object.entries(state.families)) {
 					root.style.setProperty(`--${key}-main`, family.main);
 					root.style.setProperty(`--${key}-sub`, family.sub);
-					// The whole ramp slid up or down for this language, its steps still evenly apart
+					// Where this language's ramp is centered: all five steps moved together, still evenly
+					// apart (stored as the distance from the shared middle step)
 					root.style.setProperty(`--${key}-lift`, family.lift || 0);
 				}
 
@@ -488,9 +489,12 @@
 				});
 
 				document.querySelectorAll('output[data-for]').forEach(function (output) {
-					output.value = output.dataset.for.split('.').reduce(function (value, key) {
+					const value = output.dataset.for.split('.').reduce(function (value, key) {
 						return value[key];
 					}, state);
+
+					// A language's center shows as the lightness its middle step lands on, not as the offset
+					output.value = output.dataset.for.endsWith('.lift') ? (state.steps[2] + value).toFixed(2) : value;
 				});
 
 				document.querySelector('output[for="chroma"]').value = state.chroma;
@@ -582,7 +586,7 @@
 						<div>
 							${slider('Main hue', `families.${key}.main`, 0, 360, 1)}
 							${slider('Secondary', `families.${key}.sub`, 0, 360, 1)}
-							${slider('Lift', `families.${key}.lift`, -0.1, 0.1, 0.005)}
+							${slider('Center', `families.${key}.lift`, -0.1, 0.1, 0.005)}
 						</div>
 					</div>`;
 				}).join('');
