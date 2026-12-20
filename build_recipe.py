@@ -172,11 +172,11 @@ def write_scheme(colors, name='Recipe'):
 	text = CLASSIC.read_text()
 	path = HERE / 'sublime' / f'PE Island Style {name}.sublime-color-scheme'
 
-	for name, value in colors.items():
-		pattern = re.compile(r'^(\t\t"' + re.escape(name) + r'":\s*)"[^"]*"', re.MULTILINE)
+	for color, value in colors.items():
+		pattern = re.compile(r'^(\t\t"' + re.escape(color) + r'":\s*)"[^"]*"', re.MULTILINE)
 		text, count = pattern.subn(r'\g<1>"' + value + '"', text, count=1)
 		if count != 1:
-			raise SystemExit(f'{name}: not found in the classic scheme')
+			raise SystemExit(f'{color}: not found in the classic scheme')
 
 	text = text.replace('"name": "PE Island Style"', f'"name": "PE Island Style {name}"', 1)
 	text = text.replace(

@@ -6,7 +6,8 @@
 		"Recipe": {},
 		"Recipe Soft": { "scale": { "chroma": 0.85 } },
 		"Recipe Lower": { "scale": { "center": 0.74 } },
-		"Recipe Soft Lower": { "scale": { "chroma": 0.85, "center": 0.74 } }
+		"Recipe Soft Lower": { "scale": { "chroma": 0.85, "center": 0.74 } },
+		"Recipe Muted": { "scale": { "chroma": 0.6 } }
 	},
 
 	"background": { "lightness": 0.15, "chroma": 0.015, "hue": 310 },
