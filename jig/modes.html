@@ -1,0 +1,213 @@
+<!doctype html>
+
+<html lang='en'>
+	<head>
+		<meta charset='utf-8' />
+		<meta name='viewport' content='width=device-width, initial-scale=1' />
+
+		<title>Island Style - languages as modes</title>
+
+		<style>
+			body {
+				margin: 0;
+				padding: 2rem;
+				background: #17131c;
+				color: #e8e4ec;
+				font-family: system-ui, sans-serif;
+				line-height: 1.5;
+			}
+
+			main {
+				max-width: 60rem;
+				margin: 0 auto;
+				display: grid;
+				gap: 2.5rem;
+			}
+
+			h1 {
+				margin: 0;
+				font-size: 1.6rem;
+			}
+
+			h2 {
+				margin: 0 0 0.5rem;
+				font-size: 1.1rem;
+			}
+
+			p {
+				margin: 0 0 0.75rem;
+				max-width: 44rem;
+				color: #b9b3c2;
+			}
+
+			pre {
+				margin: 0;
+				padding: 1.25rem;
+				border-radius: 6px;
+				background: #0e0a12;
+				font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+				font-size: 15px;
+				line-height: 1.6;
+				tab-size: 3;
+				overflow-x: auto;
+			}
+
+			.plain {
+				color: #c9c3d1;
+			}
+
+			.note {
+				color: #8a8494;
+				font-style: italic;
+			}
+		</style>
+
+		<!-- The part to read: every rule the colored code uses. It's printed below, from here. -->
+		<style id='modes'>
+/* The shape, the same for every language */
+:root {
+	--code-center: 0.77;
+	--code-interval: 0.08;
+	--code-chroma: 1;
+}
+
+/* Each language is a mode: it hands in a hue */
+[data-language='html'] {
+	--code-hue: 55;
+}
+
+[data-language='css'] {
+	--code-hue: 252;
+	--code-hue-secondary: 346;
+}
+
+[data-language='javascript'] {
+	--code-hue: 95;
+	--code-hue-secondary: 60;
+}
+
+[data-language='vue'] {
+	--code-hue: 152;
+}
+
+/* The host sets the mindset: HTML inside Vue takes Vue's other hue */
+[data-language='vue'] [data-language='html'] {
+	--code-hue: 181;
+}
+
+/* Every mode works its steps out from its own hue.
+   Declared here, on each mode, so a nested mode gets its own. */
+[data-language] {
+	--code-step-1: oklch(calc(var(--code-center) + 2 * var(--code-interval)) calc(0.07 * var(--code-chroma)) var(--code-hue));
+	--code-step-2: oklch(calc(var(--code-center) + var(--code-interval)) calc(0.12 * var(--code-chroma)) var(--code-hue));
+	--code-step-3: oklch(var(--code-center) calc(0.16 * var(--code-chroma)) var(--code-hue));
+	--code-step-4: oklch(calc(var(--code-center) - var(--code-interval)) calc(0.17 * var(--code-chroma)) var(--code-hue));
+	--code-step-5: oklch(calc(var(--code-center) - 2 * var(--code-interval)) calc(0.17 * var(--code-chroma)) var(--code-hue));
+	--code-step-2-secondary: oklch(calc(var(--code-center) + var(--code-interval)) calc(0.12 * var(--code-chroma)) var(--code-hue-secondary, var(--code-hue)));
+	--code-comment: oklch(0.55 0.03 var(--code-hue));
+}
+
+/* One role table for every language: which step each kind of token sits on */
+.token.string,
+.token.number {
+	color: var(--code-step-1);
+}
+
+.token.name {
+	color: var(--code-step-2);
+}
+
+.token.keyword,
+.token.tag {
+	color: var(--code-step-3);
+}
+
+.token.operator {
+	color: var(--code-step-4);
+}
+
+.token.punctuation {
+	color: var(--code-step-5);
+}
+
+/* A language's secondary: custom properties in CSS, a library's words in JavaScript */
+.token.secondary {
+	color: var(--code-step-2-secondary);
+}
+
+.token.comment {
+	color: var(--code-comment);
+	font-style: italic;
+}
+		</style>
+	</head>
+
+	<body>
+		<main>
+			<header>
+				<h1>Languages as modes</h1>
+			</header>
+
+			<section>
+				<h2>A Vue file, colored by its modes</h2>
+
+				<p>Each region of the file says which language it is with one attribute, <code>data-language</code>. Each language is a mode that hands in a hue; every token reads the same five steps in whatever hue its mode gave it. HTML is orange on its own, but inside Vue it takes Vue's other hue, because the host sets the mindset. Idealized markup: a real editor draws this a line at a time.</p>
+
+				<pre data-language='vue'><span class='plain'>&lt;script setup&gt;</span>
+<span data-language='javascript'>	<span class='token keyword'>import</span> <span class='token punctuation'>{</span> <span class='token secondary'>computed</span> <span class='token punctuation'>}</span> <span class='token keyword'>from</span> <span class='token string'>'vue'</span><span class='token punctuation'>;</span>
+
+	<span class='token comment'>// The monster to show, handed down from the list</span>
+	<span class='token keyword'>const</span> <span class='token name'>props</span> <span class='token operator'>=</span> <span class='token secondary'>defineProps</span><span class='token punctuation'>({</span>
+		<span class='token name'>monster</span><span class='token operator'>:</span> <span class='token keyword'>Object</span><span class='token punctuation'>,</span>
+	<span class='token punctuation'>});</span>
+
+	<span class='token keyword'>const</span> <span class='token name'>name</span> <span class='token operator'>=</span> <span class='token secondary'>computed</span><span class='token punctuation'>(</span><span class='token keyword'>function</span> <span class='token punctuation'>() {</span>
+		<span class='token keyword'>return</span> <span class='token name'>props</span><span class='token punctuation'>.</span><span class='token name'>monster</span><span class='token punctuation'>.</span><span class='token name'>name</span> <span class='token operator'>??</span> <span class='token string'>'Unknown Monster'</span><span class='token punctuation'>;</span>
+	<span class='token punctuation'>});</span>
+</span><span class='plain'>&lt;/script&gt;</span>
+
+<span class='plain'>&lt;template&gt;</span>
+<span data-language='html'>	<span class='token comment'>&lt;!-- One card per monster --&gt;</span>
+	<span class='token tag'>&lt;article</span> <span class='token name'>class</span><span class='token operator'>=</span><span class='token string'>'monster-preview'</span> <span data-language='vue'><span class='token name'>:class</span><span class='token operator'>=</span><span class='token punctuation'>'{</span> <span class='token string'>scary: monster.isScary</span> <span class='token punctuation'>}'</span></span><span class='token tag'>&gt;</span>
+		<span class='token tag'>&lt;h2&gt;</span><span data-language='vue'><span class='token punctuation'>{{</span><span class='token string'>name</span><span class='token punctuation'>}}</span></span><span class='token tag'>&lt;/h2&gt;</span>
+
+		<span class='token tag'>&lt;button</span> <span data-language='vue'><span class='token name'>@click</span><span class='token operator'>=</span><span class='token punctuation'>'</span><span class='token string'>$emit("pet")</span><span class='token punctuation'>'</span></span><span class='token tag'>&gt;</span><span class='plain'>Pet</span> <span data-language='vue'><span class='token punctuation'>{{</span><span class='token string'>name</span><span class='token punctuation'>}}</span></span><span class='token tag'>&lt;/button&gt;</span>
+	<span class='token tag'>&lt;/article&gt;</span>
+</span><span class='plain'>&lt;/template&gt;</span>
+
+<span class='plain'>&lt;style scoped&gt;</span>
+<span data-language='css'>	<span class='token name'>.monster-preview</span> <span class='token punctuation'>{</span>
+		<span class='token comment'>/* Room inside the card */</span>
+		<span class='token keyword'>padding</span><span class='token operator'>:</span> <span class='token keyword'>var</span><span class='token punctuation'>(</span><span class='token secondary'>--space-large</span><span class='token punctuation'>);</span>
+		<span class='token keyword'>border</span><span class='token operator'>:</span> <span class='token number'>1px</span> <span class='token string'>solid</span> <span class='token keyword'>var</span><span class='token punctuation'>(</span><span class='token secondary'>--ink-error</span><span class='token punctuation'>);</span>
+	<span class='token punctuation'>}</span>
+</span><span class='plain'>&lt;/style&gt;</span></pre>
+			</section>
+
+			<section>
+				<h2>The nesting</h2>
+
+				<p>The markup behind it, with the tokens left out. A mode can sit inside another; each one sets its own hue and works its own steps out.</p>
+
+				<pre><span class='plain'>&lt;pre data-language='vue'&gt;</span>
+	<span class='plain'>&lt;span data-language='javascript'&gt;</span> <span class='note'>the script: yellow, a library's words in its orange</span>
+	<span class='plain'>&lt;span data-language='html'&gt;</span>       <span class='note'>the template: HTML, but inside Vue, so Vue's teal</span>
+		<span class='plain'>&lt;span data-language='vue'&gt;</span>    <span class='note'>:class, @click, {{ }}: Vue's green</span>
+	<span class='plain'>&lt;span data-language='css'&gt;</span>        <span class='note'>the style: blue, custom properties in its pink</span></pre>
+			</section>
+
+			<section>
+				<h2>The CSS</h2>
+
+				<p>All of it, printed from the page's own stylesheet. A language is a hue; one role table serves every language; the host's hue reaches a nested HTML mode through the cascade.</p>
+
+				<pre id='shown-css' class='plain'></pre>
+			</section>
+		</main>
+
+		<script>
+			// Print the stylesheet the code above runs on, so what you read is what's running
+			document.getElementById('shown-css').textContent = document.getElementById('modes').textContent.trim();
+		</script>
+	</body>
+</html>
