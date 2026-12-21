@@ -1,0 +1,71 @@
+---
+// The frontmatter: TypeScript, run on the server, never sent to the browser
+import MonsterPreview from './MonsterPreview.astro';
+import PetButton from './PetButton.vue';
+import monsters from './monsters.json';
+
+interface Props {
+	title?: string;
+	accent?: string;
+}
+
+const { title = 'Monster Gallery', accent = 'rebeccapurple' } = Astro.props;
+const scary = monsters.filter((monster) => monster.isScary);
+const note = '<strong>Careful:</strong> some of them bite.';
+const Heading = 'h1';
+---
+
+<!-- An HTML comment: this one reaches the browser -->
+{/* A JavaScript comment: this one doesn't */}
+
+<Heading>{title}</Heading>
+
+<p set:html={note} />
+
+{scary.length > 0 && <p class='warning'>{scary.length} of {monsters.length} are scary.</p>}
+
+<ul class='monster-list' role='list' data-count={monsters.length}>
+	{monsters.map((monster) => (
+		<li class:list={['monster', { scary: monster.isScary }]}>
+			<MonsterPreview {...monster} label={`Meet ${monster.name}`} />
+
+			{monster.isScary ? (
+				<p>Watch out!</p>
+			) : (
+				<PetButton client:visible name={monster.name}>Pet {monster.name}</PetButton>
+			)}
+		</li>
+	))}
+</ul>
+
+{Astro.slots.has('more') && (
+	<aside>
+		<slot name='more' />
+	</aside>
+)}
+
+<style define:vars={{ accent }}>
+	.monster-list {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.monster {
+		border: 1px solid var(--accent);
+
+		&.scary {
+			border-color: crimson;
+		}
+	}
+</style>
+
+<script>
+	// One listener on the list, not one on every monster
+	const list = document.querySelector('.monster-list');
+
+	list?.addEventListener('click', function (event) {
+		const monster = (event.target as HTMLElement).closest('.monster');
+
+		monster?.classList.toggle('is-open');
+	});
+</script>
