@@ -32,6 +32,16 @@
 
 		"pink-300": "oklch(82.3% 0.12 346.018)",
 
+		"rose-200": "oklch(89.2% 0.058 10.001)",
+		"rose-300": "oklch(81% 0.117 11.638)",
+		"rose-400": "oklch(71.2% 0.194 13.428)",
+		"rose-500": "oklch(64.5% 0.246 16.439)",
+
+		"cyan-200": "oklch(91.7% 0.08 205.041)",
+		"cyan-300": "oklch(86.5% 0.127 207.078)",
+		"cyan-400": "oklch(78.9% 0.154 211.53)",
+		"cyan-500": "oklch(71.5% 0.143 215.221)",
+
 		"yellow-200": "oklch(94.5% 0.129 101.54)",
 		"yellow-300": "oklch(90.5% 0.182 98.111)",
 		"yellow-400": "oklch(85.2% 0.199 91.936)",
@@ -151,6 +161,23 @@
 			"attribute": "green-300",
 			"island": "green-300",
 			"punctuation": "green-500"
+		},
+
+		"around-astro": {
+			"about": "The HTML in an Astro file: cyan, next to Astro's coral, the way the HTML around PHP is sky next to PHP's purple.",
+			"editors-only": true,
+			"tag": "cyan-400",
+			"attribute": "cyan-300",
+			"string": "cyan-200",
+			"punctuation": "cyan-500"
+		},
+
+		"astro": {
+			"about": "Coral. Astro's own bits - directives like client:load and class:list, and the { } around an expression, contents and all.",
+			"editors-only": true,
+			"keyword": "rose-400",
+			"island": "rose-300",
+			"punctuation": "rose-500"
 		},
 
 		"json": {

@@ -101,7 +101,13 @@ def hex_color(colors, reference):
 
 
 def roles(language):
-	return {role: name for role, name in language.items() if role not in ('about', 'also')}
+	return {role: name for role, name in language.items() if role not in ('about', 'also', 'editors-only')}
+
+
+def web_languages(colors):
+	"""The languages a web page can show. One marked "editors-only" has no highlighter there yet
+	(Astro), so its colors stay out of the CSS."""
+	return {name: language for name, language in colors['languages'].items() if not language.get('editors-only')}
 
 
 # =============================================================================
@@ -200,7 +206,7 @@ def css_language_block(language_name, language):
 
 def build_css(colors):
 	palette = colors['palette']
-	used = sorted({name for language in colors['languages'].values() for name in roles(language).values()})
+	used = sorted({name for language in web_languages(colors).values() for name in roles(language).values()})
 	needed = set(used)
 	for name in used:
 		if isinstance(palette[name], dict):
@@ -223,7 +229,7 @@ def build_css(colors):
 	for role, value in colors['editor'].items():
 		if role != 'about':
 			out.append(f'\t--island-editor-{role}: {value};')
-	for language_name, language in colors['languages'].items():
+	for language_name, language in web_languages(colors).items():
 		out.append('')
 		for role, name in roles(language).items():
 			out.append(f'\t--island-{language_name}-{role}: var(--island-{name});')
@@ -282,6 +288,22 @@ vue_import_scopes = [
 	'keyword', 'storage', 'entity.name.function', 'variable.function', 'support.function', 'meta.property',
 	'variable.other.object.property', 'string', 'constant.numeric', 'constant.language', 'punctuation',
 ]
+
+# Astro files, as the "Astro" package labels them (github.com/SublimeText/Astro). The whole file is
+# source.astro, so the plain HTML rules (- source) skip its markup, and these leave out each language
+# inside it by name. Everything in { } is source.tsx; a tag written in there is meta.jsx.
+astro_inside = ' - source.ts - source.tsx - source.js - source.css - source.scss - source.sass - source.less - source.postcss - source.stylus'
+astro_doors = ' - meta.tag.script - meta.tag.style'
+astro_expression = 'meta.interpolation.astro source.tsx.embedded.astro'
+astro_tag = 'meta.interpolation.astro meta.jsx meta.tag'
+
+
+def astro_markup(scope, leave_out=''):
+	"""A piece of a tag, wherever it's written: in the page's markup, or inside a { }."""
+	page = f'text.html.astro {scope}{astro_inside}{astro_doors}{leave_out}'
+	in_braces = f'{astro_tag} {scope}{leave_out} - (meta.jsx meta.tag meta.interpolation)'
+	return f'{page}, {in_braces}'
+
 
 # Each rule: (name, scope, role) - or a comment line, or None for a blank line.
 sublime_rules = [
@@ -374,6 +396,31 @@ sublime_rules = [
 		'Vue islands are all green: a {{ }} and a directive\'s value, contents and all (Derek, 2026-12-12: "all green is better than not knowing") - built from the JavaScript rules so each wins',
 		', '.join(['meta.embedded.expression.vue', 'meta.directive.value.vue'] + [f'meta.embedded.expression.vue source.js {scope}' for scope in vue_island_scopes]),
 		'vue.island',
+	),
+	None,
+	('Astro: the --- fences are doors, quiet', 'punctuation.section.frontmatter.begin.astro, punctuation.section.frontmatter.end.astro', 'editor.text'),
+	(
+		'Astro: a file\'s imports are plain, as in Vue',
+		', '.join(['source.astro meta.import'] + [f'source.astro meta.import {scope}' for scope in vue_import_scopes]),
+		'editor.text',
+	),
+	(
+		'Astro islands: everything in { } is Astro\'s, contents and all, like Vue\'s {{ }}',
+		', '.join(['meta.interpolation.astro'] + [f'{astro_expression} {scope}' for scope in vue_island_scopes]),
+		'astro.island',
+	),
+	('Astro islands: the { } themselves', 'punctuation.section.interpolation.begin.astro, punctuation.section.interpolation.end.astro', 'astro.punctuation'),
+	('Astro: words between tags inside a { } are plain again', 'meta.interpolation.astro meta.jsx', 'editor.text'),
+	('Astro islands: a { } inside a tag inside a { }', 'meta.interpolation.astro meta.jsx meta.interpolation', 'astro.island'),
+	('Islands: the HTML in an Astro file (cyan, next to Astro\'s coral)', astro_markup('entity.name.tag'), 'around-astro.tag'),
+	('Islands: its tag brackets', astro_markup('punctuation.definition.tag'), 'around-astro.punctuation'),
+	('Islands: its attributes', astro_markup('entity.other.attribute-name'), 'around-astro.attribute'),
+	('Islands: its attribute values', astro_markup('string', ' - meta.interpolation.js'), 'around-astro.string'),
+	(
+		'Astro\'s directives: client:load, class:list, set:html, define:vars',
+		'source.astro keyword.control.directive.astro, source.astro meta.attribute-with-value.astro variable.parameter.astro, '
+		'source.astro meta.attribute-with-value.astro punctuation.separator.key-value.astro',
+		'astro.keyword',
 	),
 ]
 

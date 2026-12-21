@@ -322,6 +322,11 @@
 					<div class='file-name'>MonsterPreview.vue - Vue's mindset: the template's HTML is Vue's secondary</div>
 					<pre id='vue-file'></pre>
 				</section>
+
+				<section class='file'>
+					<div class='file-name'>MonsterGallery.astro - Astro's mindset: everything in { } is Astro's, and a tag inside goes back to its HTML</div>
+					<pre id='astro-file'></pre>
+				</section>
 			</main>
 		</div>
 
@@ -334,6 +339,7 @@
 					php: { name: 'PHP (secondary: its HTML)', main: 305, sub: 232, lift: 0 },
 					js: { name: 'JavaScript (secondary: from a library)', main: 95, sub: 60, lift: 0 },
 					vue: { name: 'Vue (secondary: its template HTML)', main: 152, sub: 181, lift: 0 },
+					astro: { name: 'Astro (secondary: its HTML)', main: 15, sub: 205, lift: 0 },
 				},
 				center: 0.77,
 				interval: 0.08,
@@ -357,6 +363,36 @@
 			// Inside a <script>, a closing script tag or an HTML comment in a string would end
 			// or confuse the block, so the samples write them as <\/script> and <\!--.
 			const FILES = {
+				'astro-file': `«q ---»
+«i import PetButton from './PetButton.vue';»
+«i import monsters from './monsters.json';»
+
+«c.js // Runs on the server, never sent to the browser»
+«js.m3 const» «js.m4 {» «js.m1 title» «js.m4 =» «js.m1 'Monster Gallery'» «js.m4 }» «js.m4 =» «js.m2 Astro»«js.m4 .»«js.m2 props»«js.m4 ;»
+«js.m3 const» «js.m1 scary» «js.m4 =» «js.m1 monsters»«js.m4 .»«js.m2 filter»«js.m4 ((»«js.m1 monster»«js.m4 )» «js.m4 =>» «js.m1 monster»«js.m4 .»«js.m2 isScary»«js.m4 );»
+«q ---»
+
+«c.astro.s <\!-- Every monster, one item each --\>»
+«astro.s3 <h1>»«astro.m4 {»«astro.m2 title»«astro.m4 }»«astro.s3 </h1>»
+
+«astro.m4 {»«astro.m2 scary.length > 0 && »«astro.s3 <p» «astro.s2 class»«astro.s4 =»«astro.s1 'warning'»«astro.s3 >»Watch out!«astro.s3 </p>»«astro.m4 }»
+
+«astro.s3 <ul» «astro.s2 class»«astro.s4 =»«astro.s1 'monster-list'» «astro.s2 data-count»«astro.s4 =»«astro.m4 {»«astro.m2 monsters.length»«astro.m4 }»«astro.s3 >»
+	«astro.m4 {»«astro.m2 monsters.map((monster) => (»
+		«astro.s3 <li» «astro.m3 class:list»«astro.s4 =»«astro.m4 {»«astro.m2 ['monster', { scary: monster.isScary }]»«astro.m4 }»«astro.s3 >»
+			«astro.s3 <h2>»«astro.m4 {»«astro.m2 monster.name»«astro.m4 }»«astro.s3 </h2>»
+
+			«astro.s3 <PetButton» «astro.m3 client:visible» «astro.s2 name»«astro.s4 =»«astro.m4 {»«astro.m2 monster.name»«astro.m4 }» «astro.s3 />»
+		«astro.s3 </li>»
+	«astro.m2 ))»«astro.m4 }»
+«astro.s3 </ul>»
+
+«q <style>»
+	«css.m2 .monster» «css.m4 {»
+		«css.m3 border»«css.m4 :» «css.m1 1»«css.m2 px» «css.m1 solid» «css.m4 var(»«css.s2 --accent»«css.m4 );»
+	«css.m4 }»
+«q </style>»`,
+
 				'vue-file': `«q <script setup>»
 	«i import { computed } from 'vue';»
 

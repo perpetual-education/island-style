@@ -26,7 +26,8 @@
 		"css": { "main": 252, "secondary": 346, "center": 0 },
 		"php": { "main": 305, "secondary": 232, "center": 0 },
 		"javascript": { "main": 95, "secondary": 60, "center": 0 },
-		"vue": { "main": 152, "secondary": 181, "center": 0 }
+		"vue": { "main": 152, "secondary": 181, "center": 0 },
+		"astro": { "main": 15, "secondary": 205, "center": 0 }
 	},
 
 	"comments": { "lightness": 0.55, "chroma": 0.03, "hue": 300 },
@@ -87,6 +88,15 @@
 		"vue-tag": ["vue", "main", 3],
 		"vue-attribute": ["vue", "main", 2],
 		"vue-island": ["vue", "main", 1],
-		"vue-punctuation": ["vue", "main", 4]
+		"vue-punctuation": ["vue", "main", 4],
+
+		"around-astro-tag": ["astro", "secondary", 3],
+		"around-astro-attribute": ["astro", "secondary", 2],
+		"around-astro-string": ["astro", "secondary", 1],
+		"around-astro-punctuation": ["astro", "secondary", 5],
+
+		"astro-keyword": ["astro", "main", 3],
+		"astro-island": ["astro", "main", 2],
+		"astro-punctuation": ["astro", "main", 4]
 	}
 }
